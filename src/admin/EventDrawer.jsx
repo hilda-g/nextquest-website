@@ -279,6 +279,9 @@ export default function EventDrawer({ event, onSave, onClose }) {
   const [visible, setVisible]   = useState(false);
   const [activeTab, setActiveTab] = useState("details");
   const [orgProfiles, setOrgProfiles] = useState([]);
+  const [orgSearch, setOrgSearch]     = useState("");
+  const [orgSearchOpen, setOrgSearchOpen] = useState(false);
+  const [addrCopied, setAddrCopied]   = useState(false);
   const [uploading, setUploading]     = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [channelFit, setChannelFit] = useState(null); // live "fits Telegram post?" check
@@ -310,6 +313,7 @@ export default function EventDrawer({ event, onSave, onClose }) {
           organizer_username: event.organizer_username || "",
           organizer_contacts: event.organizer_contacts || "",
           organizer_link:     event.organizer_link     || "",
+          organizer_address:  event.organizer_address  || "",
           format:             event.format             || "community",
           is_promo:              event.is_promo           || false,
           is_recruiting:         event.is_recruiting      || false,
@@ -337,10 +341,9 @@ export default function EventDrawer({ event, onSave, onClose }) {
   useEffect(() => {
     if (!SUPABASE_URL || !SUPABASE_KEY) return;
     const url = new URL(`${SUPABASE_URL}/rest/v1/events`);
-    url.searchParams.set("select", "organizer_username,organizer_contacts,organizer_link,format");
+    url.searchParams.set("select", "organizer_username,organizer_contacts,organizer_link,organizer_address,format");
     url.searchParams.set("organizer_username", "not.is.null");
     url.searchParams.set("order", "created_at.desc");
-    url.searchParams.set("limit", "200");
     fetch(url.toString(), {
       headers: {
         apikey: SUPABASE_KEY,
@@ -350,12 +353,22 @@ export default function EventDrawer({ event, onSave, onClose }) {
       .then(r => r.json())
       .then(data => {
         if (!Array.isArray(data)) return;
+        // Newest event wins; "@Club" and "club" are treated as the same organizer.
+        // Empty fields are filled from that organizer's older events.
         const seen = new Map();
         data.forEach(row => {
-          if (row.organizer_username && !seen.has(row.organizer_username))
-            seen.set(row.organizer_username, row);
+          const name = (row.organizer_username || "").trim();
+          if (!name) return;
+          const key = name.replace(/^@/, "").toLowerCase();
+          const prev = seen.get(key);
+          if (!prev) { seen.set(key, { ...row, organizer_username: name }); return; }
+          ["organizer_contacts", "organizer_link", "organizer_address", "format"].forEach(f => {
+            if (!prev[f] && row[f]) prev[f] = row[f];
+          });
         });
-        setOrgProfiles([...seen.values()]);
+        setOrgProfiles([...seen.values()].sort((a, b) =>
+          a.organizer_username.replace(/^@/, "").localeCompare(b.organizer_username.replace(/^@/, ""), undefined, { sensitivity: "base" })
+        ));
       })
       .catch(() => {});
   }, []);
@@ -540,6 +553,7 @@ export default function EventDrawer({ event, onSave, onClose }) {
         organizer_username: form.organizer_username.trim() || null,
         organizer_contacts: form.organizer_contacts.trim() || null,
         organizer_link:     form.organizer_link.trim()     || null,
+        organizer_address:  (form.organizer_address || "").trim() || null,
         format:             form.format                    || null,
         is_promo:           form.is_promo                  || false,
         is_recruiting:      form.is_recruiting             || false,
@@ -705,44 +719,59 @@ export default function EventDrawer({ event, onSave, onClose }) {
                 👤 These fields are auto-filled from the organizer's bot profile. Edit here to override for this specific event.
               </div>
 
-              {/* ── Fill from existing organizer dropdown ── */}
-              {orgProfiles.length > 0 && (
-                <div>
-                  <span style={label}>Fill from existing organizer</span>
-                  <select
-                    defaultValue=""
-                    onChange={e => {
-                      const username = e.target.value;
-                      if (!username) return;
-                      const p = orgProfiles.find(o => o.organizer_username === username);
-                      if (!p) return;
-                      set("organizer_username", p.organizer_username || "");
-                      set("organizer_contacts", p.organizer_contacts || "");
-                      set("organizer_link",     p.organizer_link     || "");
-                      e.target.value = "";
-                    }}
-                    style={{
-                      ...inputStyle(),
-                      cursor: "pointer",
-                      appearance: "none",
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6890' strokeWidth='1.5' fill='none' strokeLinecap='round'/%3E%3C/svg%3E")`,
-                      backgroundRepeat: "no-repeat",
-                      backgroundPosition: "right 14px center",
-                      paddingRight: 36,
-                    }}
-                  >
-                    <option value="" disabled>— select organizer to auto-fill —</option>
-                    {orgProfiles.map(p => {
-                      const fmtIcon = { private: "🔒", community: "✨", official: "🎉" }[p.format] || "👤";
-                      return (
-                        <option key={p.organizer_username} value={p.organizer_username}>
-                          {fmtIcon} {p.organizer_username}
-                        </option>
-                      );
-                    })}
-                  </select>
-                </div>
-              )}
+              {/* ── Fill from existing organizer: search by name ── */}
+              {orgProfiles.length > 0 && (() => {
+                const q = orgSearch.trim().replace(/^@/, "").toLowerCase();
+                const matches = q
+                  ? orgProfiles.filter(p => p.organizer_username.replace(/^@/, "").toLowerCase().includes(q))
+                  : orgProfiles;
+                const applyOrg = p => {
+                  set("organizer_username", p.organizer_username || "");
+                  set("organizer_contacts", p.organizer_contacts || "");
+                  set("organizer_link",     p.organizer_link     || "");
+                  set("organizer_address",  p.organizer_address  || "");
+                  setOrgSearch("");
+                  setOrgSearchOpen(false);
+                };
+                return (
+                  <div style={{ position: "relative" }}>
+                    <span style={label}>Fill from existing organizer ({orgProfiles.length})</span>
+                    <input
+                      style={inputStyle()}
+                      value={orgSearch}
+                      onChange={e => { setOrgSearch(e.target.value); setOrgSearchOpen(true); }}
+                      placeholder="🔍 Search organizer by name…"
+                      onFocus={ev => { ev.target.style.borderColor = "rgba(167,139,250,0.5)"; setOrgSearchOpen(true); }}
+                      onBlur={ev  => { ev.target.style.borderColor = "rgba(255,255,255,0.1)"; setTimeout(() => setOrgSearchOpen(false), 150); }}
+                    />
+                    {orgSearchOpen && (
+                      <div style={{
+                        position: "absolute", top: "100%", left: 0, right: 0, zIndex: 20, marginTop: 4,
+                        maxHeight: 240, overflowY: "auto",
+                        background: "#1a1830", border: "1px solid rgba(167,139,250,0.3)", borderRadius: 10,
+                        boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+                      }}>
+                        {matches.length === 0 ? (
+                          <div style={{ padding: "10px 14px", fontSize: 13, color: "#6b6890" }}>No matches</div>
+                        ) : matches.map(p => {
+                          const fmtIcon = { private: "🔒", community: "✨", official: "🎉" }[p.format] || "👤";
+                          return (
+                            <div
+                              key={p.organizer_username}
+                              onMouseDown={e => { e.preventDefault(); applyOrg(p); }}
+                              onMouseEnter={e => e.currentTarget.style.background = "rgba(167,139,250,0.12)"}
+                              onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+                              style={{ padding: "9px 14px", fontSize: 14, color: "#e8e6f0", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}
+                            >
+                              {fmtIcon} {p.organizer_username}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
               <div>
                 <span style={label}>Organizer Name / Username</span>
                 <input
@@ -775,6 +804,41 @@ export default function EventDrawer({ event, onSave, onClose }) {
                   onFocus={ev => ev.target.style.borderColor = "rgba(167,139,250,0.5)"}
                   onBlur={ev  => ev.target.style.borderColor = "rgba(255,255,255,0.1)"}
                 />
+              </div>
+              <div>
+                <span style={label}>Organizer Address</span>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <input
+                    style={inputStyle()}
+                    value={form.organizer_address || ""}
+                    onChange={e => set("organizer_address", e.target.value)}
+                    placeholder="Usual venue address"
+                    onFocus={ev => ev.target.style.borderColor = "rgba(167,139,250,0.5)"}
+                    onBlur={ev  => ev.target.style.borderColor = "rgba(255,255,255,0.1)"}
+                  />
+                  <button
+                    type="button"
+                    disabled={!(form.organizer_address || "").trim()}
+                    onClick={() => {
+                      set("location_address", form.organizer_address.trim());
+                      setAddrCopied(true);
+                      setTimeout(() => setAddrCopied(false), 1500);
+                    }}
+                    title="Copy this address into the event's Address field (Details tab)"
+                    style={{
+                      flexShrink: 0, padding: "0 14px", borderRadius: 10,
+                      border: "1px solid rgba(167,139,250,0.35)",
+                      background: addrCopied ? "rgba(34,197,94,0.15)" : "rgba(167,139,250,0.1)",
+                      color: addrCopied ? "#86efac" : "#c4b5fd",
+                      fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 600,
+                      cursor: (form.organizer_address || "").trim() ? "pointer" : "not-allowed",
+                      opacity: (form.organizer_address || "").trim() ? 1 : 0.4,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {addrCopied ? "✓ Copied" : "📋 Copy to event"}
+                  </button>
+                </div>
               </div>
               <div>
                 <span style={label}>Format</span>
