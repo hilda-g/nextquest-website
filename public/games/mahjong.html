@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Тематический маджонг</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+/*
+VOICE: casual mobile puzzle, friendly and bright
+IDEA: a toy box of themed tiles sorted into pens
+PICTURE: the playing field itself, stacked tiles with depth
+COLOUR and TYPE: teal sea ground, white tiles, golden pens, green buttons; Nunito heavy
+LAYOUT: portrait phone column: header, pens, reserve, field
+*/
+:root{color-scheme:light;--bg1:#3fc6c0;--bg2:#8fe3c9;--ink:#123;--gold:#ffc83a;--gold2:#e9a400;--green:#5cc84a;--navy:#2d3f9e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));font:800 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:10px 8px 8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{margin:0;font-size:26px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn{width:44px;height:44px;border:0;border-radius:12px;background:var(--green);color:#fff;font:900 22px Nunito,sans-serif;box-shadow:0 4px 0 #3a9a2c;cursor:pointer;display:grid;place-items:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a9a2c}
+.btn:focus-visible,.pbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.75fr);gap:6px;margin-top:12px;align-items:end}
+.pool{display:flex;flex-direction:column;align-items:center;transition:transform .2s,opacity .25s}
+.ptag{background:#fff;border-radius:8px 8px 0 0;padding:3px 3px 2px;font-size:clamp(8px,2.4vw,10px);hyphens:auto;-webkit-hyphens:auto;line-height:1.05;text-align:center;width:88%;min-height:24px;display:grid;place-items:center;color:#234;text-transform:uppercase;letter-spacing:0}
+.pcard{width:100%;aspect-ratio:.86;background:linear-gradient(#ffd85c,var(--gold));border-radius:14px;box-shadow:0 4px 0 var(--gold2);display:grid;place-items:center;position:relative;padding:6px}
+.pin{width:100%;height:100%;background:#fff;border-radius:10px;display:grid;place-items:center;font-size:30px;box-shadow:inset 0 -3px 0 #e8eef5}
+.pcount{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:var(--gold2);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;white-space:nowrap;border:2px solid #fff}
+.pool.bump .pcard{animation:bump .25s}
+@keyframes bump{50%{transform:scale(1.1)}}
+.pool.done{animation:done .45s forwards}
+@keyframes done{40%{transform:scale(1.18)}100%{transform:scale(.2);opacity:0}}
+.pool.enter .pcard{animation:flipin .3s ease-out}
+.pool.enter .ptag{animation:tagin .3s .15s backwards}
+@keyframes flipin{from{transform:perspective(500px) rotateY(-90deg)}}
+@keyframes tagin{from{transform:translateY(10px);opacity:0}}
+.pool.empty .pcard{background:rgba(255,255,255,.25);box-shadow:none}
+.pool.empty .pin{background:transparent;box-shadow:none;color:#fff;font-size:24px}
+.pool.empty .ptag{visibility:hidden}
+.pbtn{width:100%;aspect-ratio:.86;border:0;border-radius:14px;background:var(--navy);box-shadow:0 4px 0 #1d2a70;display:grid;place-items:center;cursor:pointer;padding:0}
+.pbtn span{width:44px;height:44px;border-radius:12px;background:var(--green);color:#fff;font-size:28px;display:grid;place-items:center;box-shadow:0 3px 0 #3a9a2c}
+.pbtn:disabled{opacity:.35;cursor:default}
+.deck{margin-top:24px;position:relative;width:100%}
+.back{position:absolute;top:0;border-radius:14px;border:3px solid #fff;background:repeating-linear-gradient(45deg,#4560d6 0 6px,#3a52bd 6px 12px);box-shadow:0 4px 0 #1d2a70,-3px 2px 6px rgba(0,30,60,.25);display:grid;place-items:center;color:#fff;font-size:26px}
+.back::after{content:'?';opacity:.9;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.back.fly{position:fixed;z-index:50;pointer-events:none}
+.dcount{position:absolute;left:0;bottom:-9px;background:var(--navy);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;border:2px solid #fff;white-space:nowrap;z-index:20}
+.deck.none .dcount{display:none}
+#reserve{display:flex;justify-content:center;gap:6px;margin:20px 0 6px;transition:transform .1s}
+.cell{width:clamp(44px,13vw,58px);aspect-ratio:1;border-radius:12px;background:rgba(40,90,110,.22);box-shadow:inset 0 2px 4px rgba(0,0,0,.15);display:grid;place-items:center;font-size:28px}
+.cell.full{background:#fff;box-shadow:0 3px 0 #9fb3c8}
+.cell.warn{background:rgba(255,80,80,.35)}
+#reserve .pbtn{width:clamp(44px,13vw,58px);aspect-ratio:1;border-radius:12px}
+#reserve .pbtn span{width:30px;height:30px;font-size:20px;border-radius:8px}
+#reserve.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#hint{height:38px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.2;color:rgba(0,40,50,.6)}
+#hint span{padding:4px 12px;border-radius:12px}
+#hint.flash span{color:#fff;font-size:14px;background:#2a7de1;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:pop .25s}
+#hint.good span{background:#22a447}
+#hint.bad span{background:#e8452c}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#field{flex:1;position:relative;margin-top:4px}
+#board{position:absolute;left:50%;top:50%;z-index:0}
+.tile{position:absolute;border-radius:14%;background:linear-gradient(#fff,#eef3f8);box-shadow:0 5px 0 #9fb3c8,0 7px 10px rgba(0,40,60,.25);display:grid;place-items:center;cursor:pointer;transition:filter .15s}
+.tile.covered{filter:brightness(.68) saturate(.55);cursor:default}
+.tile.nope{animation:nope .3s}
+@keyframes nope{25%{translate:-4px 0}75%{translate:4px 0}}
+.flyer{position:fixed;z-index:50;border-radius:14%;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);display:grid;place-items:center;pointer-events:none}
+.shard{position:fixed;z-index:51;background:#fff;pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.modal{position:fixed;inset:0;background:rgba(0,30,40,.55);display:none;place-items:center;z-index:100;padding:16px}
+.modal.on{display:grid}
+.box{background:#fff;border-radius:22px;padding:22px 20px;width:min(360px,100%);text-align:center;box-shadow:0 8px 0 #c6d4e2}
+.box h2{margin:0 0 6px;font-size:32px}
+.box p{margin:0 0 16px;font-weight:700;color:#456}
+.wide{width:100%;height:50px;border:0;border-radius:14px;background:var(--green);color:#fff;font:900 18px Nunito,sans-serif;box-shadow:0 4px 0 #3a9a2c;margin-top:10px;cursor:pointer}
+.wide.alt{background:#3a8ee6;box-shadow:0 4px 0 #2468b0}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 2px;font-size:15px;text-align:left}
+.row b{color:#3a8ee6}
+input[type=range]{width:100%;accent-color:#3a8ee6;height:28px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;text-align:left}
+label.chk input{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="btn" id="bRestart" aria-label="Заново">↻</button>
+    <h1 id="lvl">Уровень 2</h1>
+    <button class="btn" id="bSet" aria-label="Настройки">⚙</button>
+  </header>
+  <div id="pools"><div class="pool" data-s="0"><div class="ptag">Рептилии</div><div class="pcard"><div class="pin">🦎</div><div class="pcount">0/5</div></div></div><div class="pool" data-s="1"><div class="ptag">Транспорт</div><div class="pcard"><div class="pin">🚗</div><div class="pcount">0/6</div></div></div><div class="pool" data-s="2"><div class="ptag">Сладости</div><div class="pcard"><div class="pin">🍭</div><div class="pcount">0/7</div></div></div><div class="deck " id="deck" style="height: 109px;"><div class="back" data-i="0" style="left: 0px; width: 94px; height: 109px; z-index: 1;"></div><div class="dcount">ещё 1</div></div></div>
+  <div id="reserve"><div class="cell  " data-c="0"></div><div class="cell  " data-c="1"></div><div class="cell  " data-c="2"></div><div class="cell  " data-c="3"></div><button class="pbtn" id="bBuf" aria-label="Добавить ячейку"><span>+</span></button></div>
+  <div id="hint" class=""><span>Запас для фишек без открытой темы. Не переполняйте!</span></div>
+  <div id="field"><div id="board" style="width: 380.303px; height: 502px; margin-left: -187.152px; margin-top: -246px;"><div class="tile" id="t0" style="left: 0px; top: 251px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 60;">🏐</div><div class="tile" id="t1" style="left: 304.242px; top: 251px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 68;">🍬</div><div class="tile covered" id="t2" style="left: 152.121px; top: 251px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 64;">🏉</div><div class="tile" id="t3" style="left: 0px; top: 334.667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 80;">🚁</div><div class="tile" id="t4" style="left: 304.242px; top: 334.667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 88;">🏓</div><div class="tile covered" id="t5" style="left: 152.121px; top: 167.333px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 44;">🚕</div><div class="tile covered" id="t6" style="left: 152.121px; top: 83.6667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 24;">🎾</div><div class="tile covered" id="t7" style="left: 76.0606px; top: 0px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2;">⚽</div><div class="tile covered" id="t8" style="left: 228.182px; top: 0px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 6;">🚂</div><div class="tile covered" id="t9" style="left: 76.0606px; top: 334.667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 82;">🍮</div><div class="tile covered" id="t10" style="left: 228.182px; top: 334.667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 86;">🥧</div><div class="tile covered" id="t11" style="left: 111.091px; top: 120.5px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1033;">🐲</div><div class="tile covered" id="t12" style="left: 187.152px; top: 120.5px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1035;">🚀</div><div class="tile covered" id="t13" style="left: 111.091px; top: 204.167px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1053;">🍯</div><div class="tile covered" id="t14" style="left: 187.152px; top: 204.167px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1055;">🏀</div><div class="tile covered" id="t15" style="left: 111.091px; top: 36.8333px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1013;">✈️</div><div class="tile covered" id="t16" style="left: 187.152px; top: 36.8333px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1015;">🏈</div><div class="tile covered" id="t17" style="left: 111.091px; top: 287.833px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1073;">🍦</div><div class="tile covered" id="t18" style="left: 187.152px; top: 287.833px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 1075;">🦕</div><div class="tile" id="t19" style="left: 70.0606px; top: 157.333px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2042;">🦖</div><div class="tile" id="t20" style="left: 222.182px; top: 157.333px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2046;">🍭</div><div class="tile" id="t21" style="left: 146.121px; top: -10px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2004;">🚲</div><div class="tile" id="t22" style="left: 146.121px; top: 73.6667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2024;">🐍</div><div class="tile" id="t23" style="left: 146.121px; top: 324.667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2084;">🎂</div><div class="tile" id="t24" style="left: 70.0606px; top: 73.6667px; width: 73.0606px; height: 78.6667px; font-size: 42.5939px; z-index: 2022;">🐊</div></div></div>
+</div>
+
+<div class="modal" id="mEnd"><div class="box">
+  <h2 id="endT"></h2><p id="endP"></p>
+  <button class="wide" id="bNext"></button>
+  <button class="wide alt" id="bAgain">Сыграть этот расклад заново</button>
+</div></div>
+
+<div class="modal" id="mSet"><div class="box">
+  <h2 style="font-size:24px">Настройки уровня</h2>
+  <div class="row"><span>Тем на уровне</span><b id="vT"></b></div><input type="range" id="sT" min="3" max="12">
+  <div class="row"><span>Фишек в теме: от</span><b id="vMin"></b></div><input type="range" id="sMin" min="3" max="8">
+  <div class="row"><span>Фишек в теме: до</span><b id="vMax"></b></div><input type="range" id="sMax" min="3" max="8">
+  <div class="row"><span>Ячеек запаса</span><b id="vB"></b></div><input type="range" id="sB" min="2" max="7">
+  <div class="row"><span>Сложность (чужие фишки сверху)</span><b id="vP"></b></div><input type="range" id="sP" min="0" max="60" step="5">
+  <label class="chk"><input type="checkbox" id="cAuto"> Сложность растёт с номером уровня</label>
+  <button class="wide" id="bApply">Новый расклад</button>
+  <button class="wide alt" id="bClose">Закрыть</button>
+</div></div>
+
+<script>
+{
+const THEMES=[
+ {n:'Ювелирка',i:'💍',it:['💍','💎','👑','📿','GOLD','🏆','🏅','⌚']},
+ {n:'Одежда',i:'👕',it:['👕','👖','👗','🧥','🧦','🧣','👒','👟']},
+ {n:'Салаты',i:'🥗',it:['🥗','🥒','🍅','🥑','🥬','🥦','🥕','🌽']},
+ {n:'Погода',i:'🌈',it:['☀️','🌧️','⛈️','❄️','🌈','🌪️','☁️','⚡']},
+ {n:'Фрукты',i:'🍎',it:['🍎','🍌','🍇','🍓','🍒','🍍','🥝','🍑']},
+ {n:'Рептилии',i:'🦎',it:['🦎','🐢','🐍','🐊','🦖','🦕','🐲','🐉']},
+ {n:'Спорт',i:'⚽',it:['⚽','🏀','🏈','⚾','🎾','🏐','🏉','🏓']},
+ {n:'Море',i:'🐙',it:['🐟','🐠','🐙','🦀','🦐','🐳','🐚','🦑']},
+ {n:'Транспорт',i:'🚗',it:['🚗','🚕','🚌','🚲','🚂','✈️','🚀','🚁']},
+ {n:'Музыка',i:'🎸',it:['🎸','🎹','🎺','🎻','🥁','🎷','🎤','📯']},
+ {n:'Сладости',i:'🍭',it:['🍬','🍭','🍫','🎂','🍮','🍦','🍯','🥧']},
+ {n:'Цветы',i:'🌸',it:['🌸','🌹','🌻','🌷','🌼','💐','🌺','🥀']}
+];
+const GOLD_SVG='<svg viewBox="2 12 60 38" style="width:1.25em;height:.8em;display:block"><polygon points="17,17 47,17 54,29 10,29" fill="#ffe27a" stroke="#b97f00" stroke-width="2" stroke-linejoin="round"/><polygon points="10,29 54,29 60,47 4,47" fill="#f2b100" stroke="#b97f00" stroke-width="2" stroke-linejoin="round"/><polygon points="54,29 60,47 54,47" fill="#d99600"/><path d="M14 34h22" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/><path d="M22 21h12" stroke="#fffbe0" stroke-width="2.5" stroke-linecap="round"/></svg>';
+const ih=it=>it==='GOLD'?GOLD_SVG:it;
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const over=(a,b)=>Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2;
+
+let cfg={themes:6,min:5,max:7,buf:4,press:25,auto:true};
+let level=1, def=null, S=null, busy=false, tileW=60, tileH=66;
+try{const s=JSON.parse(localStorage.getItem('tm_cfg')||'null');if(s)cfg=Object.assign(cfg,s);level=+localStorage.getItem('tm_lvl')||1}catch(e){}
+function save(){try{localStorage.setItem('tm_cfg',JSON.stringify(cfg));localStorage.setItem('tm_lvl',level)}catch(e){}}
+function autoCfg(){if(!cfg.auto)return;cfg.themes=Math.min(12,4+Math.floor((level-1)/2));cfg.press=Math.min(55,15+5*Math.floor((level-1)/2))}
+
+/* ---------- генератор: раскладка слоями ---------- */
+function genLayout(N){
+  /* кладка «шашечками»: чётные слои стоят по сетке, нечётные сдвинуты на полфишки
+     вправо и вниз, поэтому каждая верхняя фишка лежит на стыке нижних.
+     Слои зеркально симметричны и сужаются кверху. */
+  const t=[];let z=0,cap=Math.min(26,Math.max(6,Math.round(N*.42)));
+  while(t.length<N&&z<40){
+    const want=Math.min(N-t.length,cap),par=z%2,c=[];
+    for(let x=par;x<=4;x+=2)for(let y=par;y<=10;y+=2)c.push({x,y});
+    const below=p=>t.filter(q=>q.z===z-1&&over(q,p)).length;
+    const L=[];
+    for(const need of z?[2,1]:[0]){
+      shuffle(c);
+      const ok=p=>!L.some(q=>over(q,p))&&below(p)>=need;
+      for(const p of c){
+        if(L.length>=want)break;
+        const m={x:8-p.x,y:p.y};
+        if(p.x===4){if(ok(p))L.push({...p,z})}
+        else if(L.length+2<=want&&ok(p)&&ok(m))L.push({...p,z},{...m,z});
+        else if(L.length+1===want&&ok(p))L.push({...p,z});
+      }
+      if(L.length>=Math.min(want,4))break;
+    }
+    if(!L.length)break;t.push(...L);z++;cap=Math.max(4,Math.round(cap*.72));
+  }
+  return t;
+}
+const isOpen=(tl,alive)=>!alive.some(u=>u!==tl&&u.z>tl.z&&over(u,tl));
+
+/* ---------- генератор: темы по «идеальному» порядку снятия ---------- */
+function assign(tiles,sizes){
+  const k=sizes.length,un=sizes.slice(),col=new Array(k).fill(0);
+  let act=[],q=0,buf=[];
+  for(;q<Math.min(3,k);q++)act.push(q);
+  const maxFill=cfg.buf-(cfg.press>=40?0:1),p=cfg.press/100;
+  const alive=tiles.slice();
+  while(alive.length){
+    const open=alive.filter(t=>isOpen(t,alive)),tl=pick(open);
+    alive.splice(alive.indexOf(tl),1);
+    const qc=[];for(let i=q;i<Math.min(k,q+2);i++)if(un[i]>0)qc.push(i);
+    const ac=act.filter(i=>un[i]>0);let th;
+    if(qc.length&&buf.length<maxFill&&(Math.random()<p||!ac.length))th=pick(qc);
+    else th=ac.length?pick(ac):pick(qc);
+    tl.theme=th;un[th]--;
+    if(act.includes(th)){col[th]++}else buf.push(th);
+    let ch=true;
+    while(ch){ch=false;
+      const d=act.find(i=>col[i]===sizes[i]);
+      if(d!==undefined){act.splice(act.indexOf(d),1);ch=true;
+        if(q<k){const n=q++;act.push(n);buf=buf.filter(b=>{if(b===n){col[n]++;return false}return true})}}
+    }
+  }
+}
+function makeLevel(){
+  autoCfg();
+  const lo=Math.min(cfg.min,cfg.max),hi=Math.max(cfg.min,cfg.max);
+  const th=shuffle(THEMES.slice()).slice(0,cfg.themes);
+  const sizes=th.map(()=>lo+rnd(hi-lo+1));
+  const N=sizes.reduce((a,b)=>a+b,0);
+  const tiles=genLayout(N);
+  assign(tiles,sizes);
+  th.forEach((T,ti)=>{const its=shuffle(T.it.slice());let c=0;tiles.filter(t=>t.theme===ti).forEach(t=>t.item=its[c++%its.length])});
+  def={themes:th,sizes,tiles:tiles.map((t,i)=>({...t,id:i})),buf:cfg.buf};
+}
+
+/* ---------- состояние игры ---------- */
+function start(){
+  const k=def.sizes.length;
+  S={tiles:def.tiles.map(t=>({...t,alive:true})),slots:[0,1,2].map(i=>i<k?i:null),
+     q:Math.min(3,k),col:new Array(k).fill(0),done:0,buf:[],bufCap:def.buf,extraBuf:false,over:false};
+  busy=false;$('lvl').textContent='Уровень '+level;
+  $('mEnd').classList.remove('on');
+  renderPools();renderReserve();layoutBoard();
+  baseHint();
+}
+const BASE='Запас для фишек без открытой темы. Не переполняйте!';let ht;
+function baseHint(){clearTimeout(ht);$('hint').className='';$('hint').firstChild.textContent=BASE}
+function hint(t,c){const h=$('hint');clearTimeout(ht);h.className='';void h.offsetWidth;h.className='flash'+(c?' '+c:'');h.firstChild.textContent=t;ht=setTimeout(baseHint,3000)}
+
+/* ---------- отрисовка ---------- */
+function poolHTML(si){
+  const t=S.slots[si];
+  if(t===null||t<0)return `<div class="pool empty" data-s="${si}"><div class="ptag">.</div><div class="pcard"><div class="pin">${t===null?'✓':''}</div></div></div>`;
+  const T=def.themes[t];
+  return `<div class="pool" data-s="${si}"><div class="ptag">${T.n}</div><div class="pcard"><div class="pin">${T.i}</div><div class="pcount">${S.col[t]}/${def.sizes[t]}</div></div></div>`;
+}
+function renderPools(enterIdx){
+  const left=def.sizes.length-S.q;
+  let h=[0,1,2].map(poolHTML).join('');
+  h+=`<div class="deck ${left?'':'none'}" id="deck">${Array.from({length:left},(_,i)=>`<div class="back" data-i="${i}"></div>`).join('')}<div class="dcount">ещё ${left}</div></div>`;
+  $('pools').innerHTML=h;
+  /* каскад рубашками вверх: верхняя карта слева, остальные уходят вправо */
+  const d=$('deck'),pc=document.querySelector('.pcard'),cw=pc.offsetWidth,ch=pc.offsetHeight;
+  d.style.height=ch+'px';
+  const step=left>1?Math.min(18,(d.clientWidth-cw)/(left-1)):0;
+  d.querySelectorAll('.back').forEach(c=>{const i=+c.dataset.i;c.style.cssText=`left:${i*step}px;width:${cw}px;height:${ch}px;z-index:${left-i}`});
+  if(enterIdx!==undefined){const e=poolEl(enterIdx);e&&e.classList.add('enter')}
+}
+function poolEl(si){return document.querySelector(`.pool[data-s="${si}"]`)}
+function renderReserve(){
+  let h='';
+  for(let i=0;i<S.bufCap;i++){const b=S.buf[i];h+=`<div class="cell ${b?'full':''} ${!b&&i===S.bufCap-1&&S.buf.length===S.bufCap-1?'warn':''}" data-c="${i}">${b?ih(b.item):''}</div>`}
+  if(!S.extraBuf)h+=`<button class="pbtn" id="bBuf" aria-label="Добавить ячейку"><span>+</span></button>`;
+  $('reserve').innerHTML=h;
+  const b=$('bBuf');if(b)b.onclick=()=>{if(busy||S.over)return;S.extraBuf=true;S.bufCap++;renderReserve();hint('Запас +1 ячейка','good')};
+}
+function cellEl(i){return document.querySelector(`.cell[data-c="${i}"]`)}
+
+function layoutBoard(){
+  const f=$('field'),W=f.clientWidth,H=f.clientHeight;
+  const maxZ=Math.max(0,...S.tiles.map(t=>t.z));
+  tileW=Math.min((W-maxZ*3)/5.05,(H-maxZ*5-10)/6/1.1);tileH=tileW*1.1;
+  const b=$('board');b.innerHTML='';
+  const bw=5*tileW,bh=6*tileH;
+  b.style.width=bw+'px';b.style.height=bh+'px';b.style.marginLeft=-bw/2+maxZ*1.5+'px';b.style.marginTop=-bh/2+maxZ*2.5+'px';
+  for(const t of S.tiles){
+    if(!t.alive)continue;
+    const e=document.createElement('div');e.className='tile';e.id='t'+t.id;
+    e.style.cssText=`left:${t.x*tileW/2-t.z*3}px;top:${t.y*tileH/2-t.z*5}px;width:${tileW-3}px;height:${tileH-5}px;font-size:${tileW*.56}px;z-index:${t.z*1000+t.y*10+t.x}`;
+    e.innerHTML=ih(t.item);e.onclick=()=>tap(t,e);
+    b.appendChild(e);
+  }
+  updCovered();
+}
+function updCovered(){
+  const alive=S.tiles.filter(t=>t.alive);
+  for(const t of alive){const e=$('t'+t.id);e&&e.classList.toggle('covered',!isOpen(t,alive))}
+}
+
+/* ---------- анимации ---------- */
+function fly(from,toEl,item,frac=1){
+  return new Promise(res=>{
+    const to=toEl.getBoundingClientRect(),f=document.createElement('div');
+    f.className='flyer';f.innerHTML=ih(item);
+    f.style.cssText+=`left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;font-size:${from.width*.56}px`;
+    document.body.appendChild(f);
+    const dx=(to.left+to.width/2-from.left-from.width/2)*frac,dy=(to.top+to.height/2-from.top-from.height/2)*frac;
+    const s=frac<1?.9:Math.min(to.width/from.width,to.height/from.height)*.8;
+    const a=f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.5}px,${dy*.5-30}px) scale(1.05) rotate(-6deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${s})`}],{duration:360,easing:'ease-in-out',fill:'forwards'});
+    a.onfinish=()=>{const r=f.getBoundingClientRect();f.remove();res(r)};
+  });
+}
+function shatter(r,item){
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<10;i++){
+    const s=document.createElement('div');s.className='shard';const sz=8+rnd(14);
+    s.style.cssText+=`left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;clip-path:polygon(${rnd(50)}% 0,100% ${rnd(100)}%,${rnd(100)}% 100%,0 ${rnd(60)}%)`;
+    document.body.appendChild(s);
+    const ang=Math.random()*Math.PI*2,d=50+rnd(70);
+    s.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d+40}px) rotate(${rnd(540)}deg)`,opacity:0}],{duration:650,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>s.remove();
+  }
+  const e=document.createElement('div');e.className='flyer';e.style.cssText+=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:none;box-shadow:none;font-size:${r.width*.56}px`;e.innerHTML=ih(item);
+  document.body.appendChild(e);
+  e.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.6) rotate(25deg)',opacity:0}],{duration:450}).onfinish=()=>e.remove();
+  const rv=$('reserve');rv.classList.remove('shake');void rv.offsetWidth;rv.classList.add('shake');
+}
+function bump(si){const e=poolEl(si);if(!e)return;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+
+/* ---------- ход ---------- */
+async function tap(t,e){
+  if(busy||S.over||!t.alive)return;
+  const alive=S.tiles.filter(x=>x.alive);
+  if(!isOpen(t,alive)){e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope');return}
+  busy=true;
+  const r=e.getBoundingClientRect();t.alive=false;e.remove();updCovered();
+  const si=S.slots.indexOf(t.theme);
+  if(si>=0){
+    await fly(r,poolEl(si).querySelector('.pcard'),t.item);
+    S.col[t.theme]++;renderPools();bump(si);
+    await resolve();
+  }else if(S.buf.length<S.bufCap){
+    const ci=S.buf.length;S.buf.push({theme:t.theme,item:t.item});
+    await fly(r,cellEl(ci),t.item);renderReserve();
+    const free=S.bufCap-S.buf.length;
+    hint(free?`Тема «${def.themes[t.theme].n}» ещё закрыта — фишка в запасе. Свободно: ${free}`:'Запас полон! Следующая чужая фишка разобьётся',free?'':'bad');
+  }else{
+    const fr=await fly(r,$('reserve'),t.item,.8);
+    shatter(fr,t.item);S.over=true;await sleep(750);
+    endScreen(false);busy=false;return;
+  }
+  if(S.done===def.sizes.length){await sleep(300);endScreen(true)}
+  busy=false;
+}
+async function resolve(){
+  for(;;){
+    const si=S.slots.findIndex(t=>t!==null&&t>=0&&S.col[t]===def.sizes[t]);
+    if(si<0)break;
+    const e=poolEl(si);e.classList.add('done');hint(`Тема «${def.themes[S.slots[si]].n}» собрана!`,'good');
+    await sleep(450);S.done++;
+    if(S.q<def.sizes.length){
+      const top=document.querySelector('.back[data-i="0"]'),from=top.getBoundingClientRect(),nt=S.q++;
+      S.slots[si]=-1;renderPools();
+      await dealCard(from,poolEl(si).querySelector('.pcard'));
+      S.slots[si]=nt;renderPools(si);await sleep(320);
+    }else{S.slots[si]=null;renderPools()}
+    await flush();
+  }
+}
+async function flush(){
+  const mv=[];S.buf.forEach((b,i)=>{const s=S.slots.indexOf(b.theme);if(s>=0)mv.push({b,i,s})});
+  if(!mv.length)return;
+  const rects=mv.map(m=>cellEl(m.i).getBoundingClientRect());
+  S.buf=S.buf.filter(b=>S.slots.indexOf(b.theme)<0);
+  await Promise.all(mv.map((m,j)=>sleep(j*90).then(()=>{
+    const c=cellEl(m.i);c.textContent='';c.classList.remove('full');
+    return fly(rects[j],poolEl(m.s).querySelector('.pcard'),m.b.item).then(()=>{S.col[m.b.theme]++;renderPools();bump(m.s)});
+  })));
+  renderReserve();
+  await resolve();
+}
+function dealCard(from,toEl){
+  /* карта вылетает из колоды и переворачивается на месте ушедшей темы */
+  return new Promise(res=>{
+    const to=toEl.getBoundingClientRect(),c=document.createElement('div');
+    c.className='back fly';c.style.cssText=`left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
+    document.body.appendChild(c);
+    const dx=to.left-from.left,dy=to.top-from.top;
+    c.animate([{transform:'perspective(500px) translate(0,0) rotateY(0) scale(1)'},
+               {transform:`perspective(500px) translate(${dx*.5}px,${dy-40}px) rotateY(0) scale(1.12)`,offset:.5},
+               {transform:`perspective(500px) translate(${dx}px,${dy}px) rotateY(90deg) scale(1)`}],
+      {duration:420,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{c.remove();res()};
+  });
+}
+function endScreen(win){
+  $('endT').textContent=win?'Победа! 🎉':'Нет места! 💥';
+  $('endP').textContent=win?`Уровень ${level} пройден: ${def.sizes.length} тем собрано.`:'Фишка разбилась: в запасе не осталось ячеек.';
+  $('bNext').textContent=win?'Следующий уровень':'Новый расклад';
+  $('bNext').onclick=()=>{if(win){level++;save()}makeLevel();start()};
+  $('mEnd').classList.add('on');
+}
+
+/* ---------- кнопки и настройки ---------- */
+$('bRestart').onclick=()=>{if(!busy)start()};
+$('bAgain').onclick=start;
+const sl=[['sT','vT','themes'],['sMin','vMin','min'],['sMax','vMax','max'],['sB','vB','buf'],['sP','vP','press']];
+function syncSet(){for(const[s,v,k]of sl){$(s).value=cfg[k];$(v).textContent=cfg[k]+(k==='press'?'%':'')}$('cAuto').checked=cfg.auto}
+for(const[s,v,k]of sl)$(s).oninput=()=>{cfg[k]=+$(s).value;$(v).textContent=cfg[k]+(k==='press'?'%':'')};
+$('bSet').onclick=()=>{syncSet();$('mSet').classList.add('on')};
+$('bClose').onclick=()=>$('mSet').classList.remove('on');
+$('bApply').onclick=()=>{cfg.auto=$('cAuto').checked;save();
+  $('mSet').classList.remove('on');
+  const a=cfg.auto;cfg.auto=false;makeLevel();cfg.auto=a;start()};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!busy){layoutBoard();renderPools()}},150)});
+
+window.__dbg={get S(){return S},get def(){return def}};
+makeLevel();start();
+}
+</script>
+
+
+</body></html>
