@@ -2,13 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>/* the build uses relative paths: make sure the address ends with "/" */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>АвтоМойка XXX+</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Lobster&family=Pangolin&family=Rubik:wght@400;600&family=Unbounded:wght@900&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CKFfIHct.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ChxxNfIP.css">
+  <script type="module" crossorigin src="./assets/index-B_YrK-Ku.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CaOq6pvg.css">
 </head>
 <body>
 <div id="app">
@@ -22,33 +21,43 @@
   </header>
   <div id="stage">
     <canvas id="gl"></canvas>
-    <div id="hint" data-i18n="hint.orbit"></div>
     <div id="stats"></div>
     <div id="say"></div>
     <div id="lift" data-i18n-title="lift.title">
-      <button data-dir="1" data-i18n-aria="lift.up">▲</button>
-      <div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
-      <button data-dir="-1" data-i18n-aria="lift.down">▼</button>
+      <i class="stripe"></i>
       <span data-i18n="lift.label"></span>
+      <button data-dir="1" data-i18n-aria="lift.up">▲ W</button>
+      <div class="track"><i class="fill"></i><i class="knob"></i></div>
+      <em class="h">0.0 м</em>
+      <button data-dir="-1" data-i18n-aria="lift.down">▼ S</button>
     </div>
     <div id="pressure" data-i18n-title="press.title">
       <span data-i18n="press.label"></span>
-      <button data-p="1"><b>Q</b><span data-i18n="press.1"></span></button>
-      <button data-p="2"><span data-i18n="press.2"></span></button>
-      <button data-p="3"><b>E</b><span data-i18n="press.3"></span></button>
+      <div class="row">
+        <button data-p="1"><b>Q</b><span data-i18n="press.1"></span></button>
+        <button data-p="2"><span data-i18n="press.2"></span></button>
+        <button data-p="3"><span data-i18n="press.3"></span><b>E</b></button>
+      </div>
+      <em class="note" data-i18n="press.onlyHose"></em>
     </div>
-    <div id="wish"><b data-i18n="wish.title"></b><p></p><span class="cnt"></span></div>
+    <div id="heartsBox"><b class="nm"></b><div class="hearts"></div></div>
+    <div id="wish"></div>
     <div id="reach"></div>
     <div id="toast"></div>
     <div id="flash"></div>
+    <nav id="tools">
+      <div id="toolHint"></div>
+      <div class="rows"><div class="row">
+      <button class="tool" data-tool="sponge" disabled><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="4"></rect><circle cx="8" cy="5" r="1.6"></circle><circle cx="13" cy="3.5" r="1.2"></circle><circle cx="16.5" cy="5.5" r="1.4"></circle></svg></i><span class="tx"><span data-i18n="tool.sponge"></span></span><b>A</b><i class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></i></button>
+      <button class="tool" data-tool="hose" disabled><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h6l3-3V8H7v4"></path><path d="M12 10h3"></path><path d="M18 7l3-1.5"></path><path d="M18 10h3.5"></path><path d="M18 13l3 1.5"></path></svg></i><span class="tx"><span data-i18n="tool.hose"></span></span><b>A</b><i class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></i></button>
+      <button class="tool" data-tool="cloth" disabled><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c3-2 5 2 8 0s5-2 8 0v10c-3-2-5 2-8 0s-5-2-8 0z"></path></svg></i><span class="tx"><span data-i18n="tool.cloth"></span></span><b>A</b><i class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></i></button>
+      </div>
+      <div class="row solo"><button class="tool slapbtn" data-tool="hand" disabled><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"></path><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12"></path><path d="M17 11.5V9a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-4.9-2.6L4 14.6a1.6 1.6 0 0 1 2.6-1.9L8 14.5"></path></svg></i><span class="tx"><span data-i18n="tool.hand"></span></span><b>D</b><i class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></i></button></div></div>
+
+    </nav>
     <div id="done"><h2 data-i18n="done.title"></h2><p data-i18n="done.text"></p>
       <div class="row"><button data-act="again" data-i18n="btn.again"></button><button data-act="next" class="ghost" data-i18n="btn.next"></button></div></div>
   </div>
-  <nav id="tools">
-    <button class="tool" data-tool="sponge" disabled><b>1</b><span data-i18n="tool.sponge"></span></button>
-    <button class="tool" data-tool="hose" disabled><b>2</b><span data-i18n="tool.hose"></span></button>
-    <button class="tool" data-tool="cloth" disabled><b>3</b><span data-i18n="tool.cloth"></span></button>
-  </nav>
 </div>
 <!-- title screen (from the 2D prototype) -->
 <div id="title" class="screen show">
@@ -94,7 +103,7 @@
     <div class="srow"><span data-i18n="set.music"></span><input type="range" min="0" max="1" step="0.05" data-set="music"></div>
     <div class="srow"><span data-i18n="set.sfx"></span><input type="range" min="0" max="1" step="0.05" data-set="sfx"></div>
     <div class="srow"><span data-i18n="set.voice"></span><input type="range" min="0" max="1" step="0.05" data-set="voice"></div>
-    <div class="sfoot"><button class="sreset" data-i18n="set.reset"></button><button class="big small sclose" data-i18n="btn.close"></button></div>
+    <div class="sfoot"><button class="sreset" data-i18n="set.reset"></button><button class="sreset stut" data-i18n="set.tutorial"></button><button class="big small sclose" data-i18n="btn.close"></button></div>
   </div>
 </div>
 <div id="flashAll"></div>
