@@ -352,6 +352,24 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
 
 .qk{font-size:19px;gap:12px}
 .qk i{font-size:15px;padding:4px 10px;border-radius:8px}
+
+/* mobile pass */
+.mcta{display:none}
+@media (max-width:620px){
+ html{scroll-padding-top:112px}
+ .top .in{flex-wrap:wrap;gap:0 12px;padding:8px 16px 6px}
+ .top .me{padding:8px 0}
+ .mcta{display:inline-flex;margin-left:auto;text-decoration:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);font-weight:600;padding:8px 12px;border-radius:8px;font-size:15px}
+ .top nav{order:3;flex-basis:100%;margin:2px -16px 0;padding:0 16px;gap:6px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+ .top nav a:not(.cta){display:block;flex:none;padding:7px 12px;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+ .top nav a.on{box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+ .top nav a.cta{display:none}
+ .s1{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .s1 .card{display:contents}
+ .s1 .card .art{order:-1;margin-bottom:26px}
+ .s1 .hot{margin-top:34px}
+ .reward,.reward.stack{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+}
 </style>
 </head>
 <body>
@@ -361,6 +379,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
  <nav aria-label="Main">
   <a href="#games">Games</a><a href="#cases">Cases</a><a href="#ai">AI prototypes</a><a href="#experience">Experience</a><a href="#how">How I work</a><a class="cta" href="#contact">Let’s talk</a>
  </nav>
+ <a class="mcta" href="#contact">Let’s talk</a>
 </div><div class="xpw" aria-hidden="true"><i id="xp"></i></div></header>
 
 <section class="band" id="top">
@@ -601,7 +620,7 @@ const xp=$('xp');
 const onS=()=>{const d=document.documentElement;xp.style.width=Math.min(100,scrollY/Math.max(1,d.scrollHeight-innerHeight)*100)+'%'};
 addEventListener('scroll',onS,{passive:true});onS();
 const links=[...document.querySelectorAll('.top nav a:not(.cta)')];
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const l of links)l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)},{rootMargin:'-40% 0px -55% 0px'});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const l of links){const on=l.getAttribute('href')==='#'+e.target.id;l.classList.toggle('on',on);if(on&&innerWidth<=620){const n=l.parentNode;n.scrollTo({left:l.offsetLeft-16,behavior:'smooth'})}}},{rootMargin:'-40% 0px -55% 0px'});
 for(const l of links){const t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)}
 }
 </script>
