@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/portfolio/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dmitry Sergeev, Game Designer and Game Producer: 8+ years in F2P, 10 shipped titles, case studies with metrics and playable AI prototypes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dmitry Sergeev · Game Designer & Game Producer">
+<meta property="og:description" content="8+ years in F2P, 10 shipped titles. Case studies with metrics and playable AI prototypes.">
+<meta property="og:url" content="https://nextquest.today/portfolio/">
+<meta property="og:image" content="https://nextquest.today/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Dmitry Sergeev · Game Designer &amp; Game Producer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1720;--bg2:#0c131a;--card:#13202a;--card2:#182a36;--line:#2a4252;--ink:#e8f1f5;--mute:#8fb0bf;--soft:#a9c3cf;--acc:#3ee6c1;--accd:#23a587;--gold:#ffc857;--coral:#ff8a78;--vio:#b9a4ff;--todo:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+#top{background-image:radial-gradient(circle at 85% 10%,#173445 0,transparent 50%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;font-weight:700}
+h2{font-size:clamp(30px,4vw,46px)}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.dark{background:var(--bg2)}
+.w{max-width:1200px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px;margin-bottom:clamp(26px,4vw,44px)}
+.ai-intro{max-width:none;margin:-12px 0 26px;display:grid;gap:12px}
+.ai-intro p{color:var(--soft);font-size:19px;line-height:1.5;margin:0}
+.head p{color:var(--mute);max-width:46ch}
+.kick{font-family:"Chakra Petch",sans-serif;color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px}
+.todo{display:inline-block;border:1px dashed var(--todo);color:var(--todo);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:500;vertical-align:middle;font-family:Inter,sans-serif}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--acc);color:#06221c;font-weight:700;text-decoration:none;font-family:"Chakra Petch",sans-serif;font-size:17px;box-shadow:0 4px 0 var(--accd);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accd)}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.top .me{font-family:"Chakra Petch",sans-serif;font-weight:700;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+.top nav a:hover,.top nav a.on{color:var(--ink);background:var(--card2)}
+.top nav a.cta{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);font-weight:600}
+.xpw{position:absolute;left:0;right:0;bottom:-1px;height:3px}
+.xpw i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#9ef0ff)}
+
+.s1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;min-height:min(78vh,740px)}
+.s1 h1{font-size:clamp(48px,7vw,92px)}
+.s1 .cls{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--acc);margin:10px 0 20px}
+.s1 .lead{color:var(--soft);font-size:19px;max-width:40ch;margin-bottom:28px}
+.stats1{display:flex;flex-wrap:wrap;gap:12px clamp(20px,3vw,36px);margin:0 0 26px}
+.stats1 b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(34px,3.6vw,46px);line-height:1;color:var(--ink)}
+.stats1 span{font-size:14px;color:var(--mute)}
+.gpanel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:30px;max-width:600px}
+.gtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-bottom:4px;font-family:"Chakra Petch",sans-serif}
+.gtop span{color:var(--mute);font-weight:600;font-size:15px}
+.gtop em{font-style:normal;color:var(--mute);font-size:14px}
+.grow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.grow>b{font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:700;color:var(--acc);padding-top:6px}
+@media (max-width:620px){.grow{grid-template-columns:minmax(0,1fr);gap:8px}}
+.gtags{display:flex;flex-wrap:wrap;gap:8px}
+.gtags span{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:17px;padding:7px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.btns.big .btn{min-height:60px;padding:0 30px;font-size:19px;border-radius:14px}
+.kit{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.kt{font-family:"Chakra Petch",sans-serif;font-size:13px;color:var(--mute);margin-bottom:10px;letter-spacing:.04em;text-transform:uppercase}
+.kg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kg>div{display:grid;justify-items:center;gap:6px;padding:10px 4px 8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;transition:border-color .15s,transform .15s}
+.kg>div:hover{border-color:var(--acc);transform:translateY(-2px)}
+.kg svg{width:26px;height:26px;fill:var(--ink)}
+.kg i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:13px;width:28px;height:26px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink)}
+.kg span{font-size:11px;color:var(--soft);text-align:center;line-height:1.15}
+.hot{display:grid;gap:4px;margin:14px 0 10px;padding:16px 18px;border-radius:14px;text-decoration:none;background:linear-gradient(135deg,rgba(255,200,87,.18),rgba(255,138,120,.10));border:1px solid rgba(255,200,87,.55);box-shadow:0 0 24px rgba(255,200,87,.12);transition:transform .15s}
+.hot:hover{transform:translateY(-2px)}
+.hot .badge{justify-self:start;font-family:"Chakra Petch",sans-serif;font-size:12px;font-weight:700;background:var(--gold);color:#2a1d00;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.hot b{font-family:"Chakra Petch",sans-serif;font-size:clamp(19px,1.9vw,22px);line-height:1.2}
+.hot small{color:#e3d3ad;font-size:14px}
+.genres{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:32px;max-width:560px}
+.gcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.gh .t{font-size:13px;padding:4px 12px}
+.gh small{font-size:13px;color:var(--mute)}
+.gl{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:"Chakra Petch",sans-serif;font-size:16px;font-weight:600}
+.skl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.skl div{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.skl i{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(62,230,193,.14);color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:13px}
+.skl b{font-size:16px;font-weight:600;line-height:1.25}
+@media (max-width:620px){.genres{grid-template-columns:minmax(0,1fr)}.skl{grid-template-columns:minmax(0,1fr)}.btns.big .btn{flex:1 1 100%}}
+.keys{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(2,max-content);gap:8px 28px;color:var(--ink);font-size:16px}
+.keys li::before{content:"▸";color:var(--acc);margin-right:10px}
+.scope{margin-top:14px;font-size:14px;color:var(--mute);text-align:center}
+@media (max-width:620px){.keys{grid-template-columns:minmax(0,1fr)}}
+.tree{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.tree span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tree i{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#06221c;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#152430,#101a23);padding:20px;box-shadow:0 0 0 5px rgba(62,230,193,.05),0 30px 60px rgba(0,0,0,.45)}
+.card .art{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;box-shadow:inset 0 0 0 1px rgba(62,230,193,.25)}
+.card .art img{width:100%;height:100%;object-fit:cover;object-position:55% 30%}
+.lvl{position:absolute;top:12px;left:12px;font-family:"Chakra Petch",sans-serif;font-weight:700;background:var(--acc);color:#06221c;padding:4px 10px;border-radius:8px;font-size:15px}
+.card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 12px}
+.card .nm h3{font-size:20px}
+.card .nm span{font-size:13px;color:var(--mute)}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ach div{border:1px solid rgba(255,200,87,.35);background:rgba(255,200,87,.07);border-radius:12px;padding:10px 6px;text-align:center}
+.ach b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,2.4vw,28px);color:var(--gold);line-height:1.1}
+.ach span{font-size:12px;color:#d9c79e}
+.perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.t{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.t.g{color:var(--coral);background:rgba(255,138,120,.12)}
+.t.p{color:#83e6cf;background:rgba(62,230,193,.12)}
+.t.m{color:var(--vio);background:rgba(185,164,255,.13)}
+.t.x{color:var(--mute);background:rgba(143,176,191,.1)}
+
+.games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.game{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 12px;border-radius:18px;background:var(--card);border:1px solid transparent;text-decoration:none;transition:border-color .15s,transform .15s}
+a.game:hover{border-color:var(--line);transform:translateY(-3px)}
+.ico{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:28px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.4);outline:1px dashed rgba(255,209,102,.55);outline-offset:3px}
+.ico.pic{object-fit:cover;outline:0;width:112px;height:112px;border-radius:26px;margin-bottom:4px}
+.ico{width:112px;height:112px;border-radius:26px;margin-bottom:4px}
+.game h3{font-size:16px;line-height:1.2}
+.game .k{font-size:13px;color:var(--mute)}
+.game .perks{justify-content:center;margin:0}
+
+.quests{display:grid;gap:22px}
+.quest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.quest .pic{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:#081016;min-height:320px;contain:size;overflow:hidden}
+.quest .pic img{width:100%;height:100%;object-fit:cover}
+.quest .pic.fit{position:relative;place-items:center}
+.quest .pic.fit::before{content:"";position:absolute;inset:-30px;background:var(--bgi) center/cover;filter:blur(24px) brightness(.45)}
+.quest .pic.fit img{position:relative;height:auto;object-fit:contain}
+.quest .role{margin-top:-8px;font-family:"Chakra Petch",sans-serif;font-size:16px;color:var(--mute)}
+.quest .role b{color:var(--ink);font-weight:600}
+.quest.wide{grid-template-columns:minmax(0,1fr)}
+.quest.wide .pic{min-height:0;contain:none;aspect-ratio:1012/426;max-height:520px;grid-auto-flow:row;place-items:center}
+.quest.wide .pic img{object-fit:contain;height:100%}
+.quest .tx{padding:clamp(22px,3.5vw,40px);display:grid;gap:16px;align-content:center}
+.qk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:"Chakra Petch",sans-serif;font-size:14px;color:var(--gold);font-weight:600}
+.qk i{font-style:normal;background:var(--gold);color:#2a1d00;border-radius:6px;padding:1px 7px;font-size:12px}
+.quest h3{font-size:clamp(24px,2.8vw,34px)}
+.quest .perks{margin:0}
+.ps{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:10px}
+.ps .b{background:var(--card2);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45}
+.ps .b h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-family:"Chakra Petch",sans-serif;font-size:15px;font-weight:700}
+.ps .b svg{width:20px;height:20px;flex:none}
+.ps .pb h4{color:var(--coral)}.ps .sb h4{color:var(--acc)}
+.ps .ar{align-self:center;color:var(--gold);display:grid;place-items:center}
+.ps .ar svg{width:26px;height:26px}
+@media (max-width:640px){.ps{grid-template-columns:minmax(0,1fr)}.ps .ar svg{transform:rotate(90deg)}}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 14px;font-size:15px;margin:0}
+.row dt{color:var(--mute);font-family:"Chakra Petch",sans-serif}
+.row dd{margin:0}
+.reward{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.reward>small{flex-basis:100%;font-family:"Chakra Petch",sans-serif;color:var(--mute);font-size:14px;margin-bottom:-4px}
+.reward div{display:flex;align-items:baseline;gap:10px;background:rgba(255,200,87,.12);border:1px solid rgba(255,200,87,.5);border-radius:14px;padding:12px 18px}
+.reward.stack{display:inline-grid;grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;justify-self:start;align-self:flex-start}
+.reward.stack>small{margin-bottom:0}
+.reward b{flex-shrink:0;font-family:"Chakra Petch",sans-serif;font-size:38px;color:var(--gold);line-height:1}
+.reward span{font-size:17px;font-weight:600;color:#f1e2bd}
+details summary{list-style:none;cursor:pointer;color:var(--acc);font-weight:600;font-family:"Chakra Petch",sans-serif;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:20px}
+details[open] summary::after{content:"−"}
+.full{display:grid;gap:12px;font-size:15px;color:var(--soft)}
+.full h4{font-size:14px;color:var(--ink);margin-bottom:4px}
+.full ul{margin:0;padding-left:18px}
+.shipped{margin-top:32px}
+.shipped h3{font-size:20px;margin-bottom:14px}
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:6px;align-content:start}
+.cap b{display:flex;align-items:center;gap:8px;font-family:"Chakra Petch",sans-serif;font-size:17px;color:var(--ink)}
+.cap b i{font-style:normal;color:var(--acc);font-size:13px}
+.cap p{color:var(--soft);font-size:15px;line-height:1.45;margin:0}
+.cap small{color:var(--gold);font-family:"Chakra Petch",sans-serif;font-size:13px}
+.caps .cap{grid-template-rows:auto 1fr auto}
+@media (max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.caps{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.mini{display:grid;grid-template-columns:38% minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.mini img{width:100%;height:100%;object-fit:cover;min-height:170px}
+.mini div{padding:20px;display:grid;gap:8px;align-content:center}
+.mini h3{font-size:18px}
+.mini p{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin:clamp(48px,6vw,72px) 0 24px}
+.sub h3{font-size:clamp(24px,3vw,32px)}
+.sub p{color:var(--mute)}
+.ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;user-select:none;border:1px solid var(--line)}
+.cmp .v{position:absolute;inset:0;display:grid;align-items:center;padding:0 18px;font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:700}
+.cmp .a{background:repeating-linear-gradient(135deg,#1a2a35 0 14px,#16242e 14px 28px);color:var(--mute)}
+.cmp .b{background:repeating-linear-gradient(135deg,#123a33 0 14px,#10332d 14px 28px);color:var(--acc);justify-items:end;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--ink);transform:translateX(-1.5px);pointer-events:none}
+.cmp .bar::after{content:"⇆";position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transform:translate(-50%,-50%)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.abc .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}
+.abc h4{font-size:16px}
+.abc b{font-family:"Chakra Petch",sans-serif;font-size:24px;color:var(--todo)}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tools span{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:500}
+.pipe{display:flex;flex-wrap:wrap;gap:8px 0;margin-bottom:clamp(26px,4vw,40px);font-family:"Chakra Petch",sans-serif;font-size:15px;color:var(--mute)}
+.pipe span:not(:last-child)::after{content:"▸";margin:0 12px;color:var(--acc)}
+.pipe b{color:var(--ink);margin-right:6px}
+.protos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proto{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.proto:hover{transform:translateY(-4px);border-color:var(--acc)}
+.proto .pimg{display:block;aspect-ratio:16/10;overflow:hidden;background:#081016}
+.proto .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.proto:hover .pimg img{transform:scale(1.05)}
+.proto .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.proto .ptag{font-family:"Chakra Petch",sans-serif;font-size:13px;font-weight:600;color:var(--gold)}
+.proto h3{font-size:22px}
+.proto p{color:var(--soft);font-size:15px;line-height:1.45;margin:0;flex:1}
+.proto .pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.proto .pbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--acc);color:#05231c;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 3px 0 var(--accd)}
+.proto .pbtn:hover{background:#7ff3d9}
+.play{flex:none;width:46px;height:46px;border-radius:12px;background:var(--acc);color:#06221c;display:grid;place-items:center;box-shadow:0 3px 0 var(--accd)}
+.duo{display:flex;gap:6px}
+.duo a{min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--acc);color:#06221c;display:grid;place-items:center;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 var(--accd);font-family:"Chakra Petch",sans-serif}
+
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative;margin-bottom:clamp(48px,6vw,72px)}
+.path::before{content:"";position:absolute;left:8.3%;right:8.3%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.node{position:relative;text-align:center}
+.node i{display:grid;place-items:center;width:52px;height:52px;margin:2px auto 14px;border-radius:14px;background:var(--card2);border:2px solid var(--acc);font-style:normal;font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--acc);font-size:19px;transform:rotate(45deg)}
+.node i span{transform:rotate(-45deg)}
+.node b{display:block;font-family:"Chakra Petch",sans-serif;font-size:17px}
+.node small{color:var(--mute);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sk h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sk h3 i{width:30px;height:30px;border-radius:9px;background:rgba(62,230,193,.14);color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:14px}
+.sk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--soft)}
+.sk li::before{content:"✓";color:var(--acc);margin-right:8px;font-weight:700}
+.inv{margin:22px 0 0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.inv dt{font-family:"Chakra Petch",sans-serif;color:var(--mute);font-size:14px}
+.inv dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.inv dd span{font-size:14px;padding:5px 11px;border-radius:8px;background:var(--card2)}
+.lead50{font-family:"Chakra Petch",sans-serif;color:var(--gold);font-weight:700}
+
+.xp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.lvls{display:grid;gap:12px}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.lv .n{width:52px;height:52px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--acc);font-size:13px}
+.lv.now .n{background:var(--acc);color:#06221c}
+.lv h3{font-size:18px}
+.lv .r{color:var(--acc);font-size:14px;font-weight:600}
+.lv p{color:var(--mute);font-size:14px}
+.lv .y{font-family:"Chakra Petch",sans-serif;color:var(--mute);font-size:14px;white-space:nowrap}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact h4{font-size:15px;margin-bottom:6px;color:var(--acc)}
+.fact p{font-size:15px;color:var(--soft)}
+.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+.teach .lead{color:var(--soft);font-size:19px;line-height:1.5;margin:0 0 28px}
+.teach .nums{display:flex;gap:40px;margin-bottom:28px}
+.teach .nums b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--acc)}
+.teach .nums span{color:var(--mute);font-size:15px}
+.teach .eu{height:88px;width:auto;display:block}
+.teach .ph{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.teach .ph img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block}
+.teach .ph img:first-child{grid-column:1/-1}
+@media (max-width:900px){.teach{grid-template-columns:1fr}}
+.teach .ph img{cursor:zoom-in}
+#teaching{padding-bottom:clamp(28px,4vw,48px)}
+#experience{padding-top:clamp(28px,4vw,48px)}
+.lbx{position:fixed;inset:0;z-index:1000;background:rgba(5,10,14,.92);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lbx button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer}
+
+
+.fact .edu{font-size:15px;color:var(--soft);margin:0;padding-left:18px;list-style:disc;display:grid;gap:6px}
+.fact .edu li::marker{color:var(--acc)}
+
+#contact .box{border:1px solid var(--line);border-radius:26px;padding:clamp(28px,5vw,64px);background:linear-gradient(135deg,#123a33,#13202a 60%);text-align:center}
+#contact h2{font-size:clamp(40px,6vw,76px)}
+#contact p{color:var(--soft);margin:14px auto 28px;max-width:44ch;font-size:18px}
+#contact .btns{justify-content:center}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:1000px){
+ .s1,.xp{grid-template-columns:minmax(0,1fr)}
+ .s1{min-height:0}
+ .s1 .card{max-width:520px}
+ .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .quest{grid-template-columns:minmax(0,1fr)}
+ .quest .pic{min-height:0;aspect-ratio:16/9}
+ .protos,.ab,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .side{grid-template-columns:minmax(0,1fr)}
+ .facts{padding-top:0!important}
+}
+@media (max-width:620px){
+ .top nav a:not(.cta){display:none}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .protos,.ab,.skills{grid-template-columns:minmax(0,1fr)}
+ .mini{grid-template-columns:minmax(0,1fr)}
+ .mini img{aspect-ratio:16/9;min-height:0}
+ .path{grid-template-columns:minmax(0,1fr);gap:16px}
+ .path::before{display:none}
+ .node{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;text-align:left;align-items:center}
+ .node i{margin:0}
+ .inv{grid-template-columns:minmax(0,1fr)}
+ .lv{grid-template-columns:auto minmax(0,1fr)}
+ .lv .y{grid-column:2}
+}
+
+/* genres as light list */
+.s1 .gpanel{background:none;border:0;padding:0;border-radius:0;max-width:none}
+.s1 .gtop{display:none}
+.s1 .grow{border-top:0;padding:6px 0;grid-template-columns:110px minmax(0,1fr);align-items:baseline}
+.s1 .grow>b{padding-top:0;font-size:18px}
+.s1 .gtags{gap:0}
+.s1 .gtags span{background:none;border:0;padding:0;font-size:18px;font-weight:500;color:var(--ink)}
+.s1 .gtags span+span::before{content:"·";color:var(--acc);margin:0 10px}
+@media (max-width:620px){.s1 .grow{grid-template-columns:minmax(0,1fr)}}
+
+/* toolkit ribbon */
+.tk{display:flex;align-items:center;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.tkl{flex:none;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);padding:0 22px 0 clamp(20px,4vw,48px);border-right:1px solid var(--line);align-self:stretch;display:flex;align-items:center;background:var(--bg2);position:relative;z-index:1}
+.tkv{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tkt{display:flex;width:max-content;animation:tkm 38s linear infinite}
+.tk:hover .tkt{animation-play-state:paused}
+.tkt>div{display:flex;align-items:center;gap:10px;padding:18px 26px;white-space:nowrap}
+.tkt svg{width:26px;height:26px;fill:var(--ink);flex:none}
+.tkt i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;width:28px;height:26px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);flex:none}
+.tkt span{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:17px;color:var(--soft)}
+@keyframes tkm{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tkt{animation:none;flex-wrap:wrap;width:auto}.tkt>div[aria-hidden]{display:none}}
+
+.hot{background:var(--card2)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.hot:hover{border-color:var(--acc)!important}
+.hot small{color:var(--soft)}
+
+.hot{grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+.hot>i{grid-row:1/3;width:34px;height:34px;border-radius:9px;background:rgba(62,230,193,.14);color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:15px}
+
+.hot{position:relative;grid-template-columns:auto minmax(0,1fr)!important;align-items:center;overflow:visible;margin-top:22px}
+.hot>i{grid-row:auto}
+.hot .badge{position:absolute;top:-11px;right:14px;margin:0}
+
+.game{padding:12px 12px 16px}
+.game .ico,.game .ico.pic{width:100%;height:auto;aspect-ratio:1/1;border-radius:18px;margin-bottom:6px;font-size:44px}
+.game h3{font-size:17px}
+
+.qk{font-size:19px;gap:12px}
+.qk i{font-size:15px;padding:4px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+ <a class="me" href="#top">D.SERGEEV</a>
+ <nav aria-label="Main">
+  <a href="#games">Games</a><a href="#cases">Cases</a><a href="#ai">AI prototypes</a><a href="#experience">Experience</a><a href="#how">How I work</a><a class="cta" href="#contact">Let’s talk</a>
+ </nav>
+</div><div class="xpw" aria-hidden="true"><i id="xp"></i></div></header>
+
+<section class="band" id="top">
+ <div class="w s1">
+  <div>
+   <h1>Dmitry Sergeev</h1>
+   <div class="cls">Game Designer · Game Producer</div>
+   <p class="lead">Full-cycle product development, from concept to launch and LiveOps. I turn player data into features that move retention and revenue.</p>
+   <div class="stats1">
+    <div><b>8+</b><span>years in GameDev</span></div>
+    <div><b>10</b><span>shipped titles</span></div>
+   </div>
+   <div class="gpanel">
+    <div class="gtop"><span>Genres</span></div>
+    <div class="grow"><b>Casual</b><div class="gtags"><span>Match-3</span><span>Merge-2</span><span>Solitaire</span><span>Puzzle</span><span>Hidden Object</span></div></div>
+    <div class="grow"><b>Midcore</b><div class="gtags"><span>RPG Battler</span><span>Idle Tycoon</span><span>Narrative RPG</span><span>Detective</span></div></div>
+   </div>
+   <div class="btns big"><a class="btn" href="#cases">See case studies</a><a class="btn g" href="#ai">Play AI prototypes ▸</a></div>
+  </div>
+  <div class="card">
+   <div class="art"><img src="img/portrait2.jpg" alt="Dmitry Sergeev"><span class="lvl">LV 8+</span></div>
+   <a class="hot" href="#ai"><i>◆</i><span class="badge">Hot skill</span><b>AI Prototyping &amp; Concept Validation</b></a>
+   <div class="skl">
+    <div><i>◆</i><b>Gameplay Systems &amp; Mechanics</b></div>
+    <div><i>◆</i><b>Live-Ops &amp; Monetization</b></div>
+    <div><i>◆</i><b>Balance &amp; Progression</b></div>
+    <div><i>◆</i><b>Product Analytics &amp; A/B Testing</b></div>
+    <div><i>◆</i><b>FTUE &amp; UX</b></div>
+    <div><i>◆</i><b>Team Leadership</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="tk" aria-label="Toolkit"><div class="tkl">Toolkit</div><div class="tkv"><div class="tkt"><div title="Unity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg><span>Unity</span></div><div title="Unreal Engine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg><span>Unreal Engine</span></div><div title="Tableau"><i>Tb</i><span>Tableau</span></div><div title="Amplitude"><i>Am</i><span>Amplitude</span></div><div title="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></div><div title="ChatGPT"><i>GPT</i><span>ChatGPT</span></div><div title="Jira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><span>Jira</span></div><div title="Confluence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z"/></svg><span>Confluence</span></div><div title="Asana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></svg><span>Asana</span></div><div title="Photoshop"><i>Ps</i><span>Photoshop</span></div><div aria-hidden="true" title="Unity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg><span>Unity</span></div><div aria-hidden="true" title="Unreal Engine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg><span>Unreal Engine</span></div><div aria-hidden="true" title="Tableau"><i>Tb</i><span>Tableau</span></div><div aria-hidden="true" title="Amplitude"><i>Am</i><span>Amplitude</span></div><div aria-hidden="true" title="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></div><div aria-hidden="true" title="ChatGPT"><i>GPT</i><span>ChatGPT</span></div><div aria-hidden="true" title="Jira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><span>Jira</span></div><div aria-hidden="true" title="Confluence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z"/></svg><span>Confluence</span></div><div aria-hidden="true" title="Asana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></svg><span>Asana</span></div><div aria-hidden="true" title="Photoshop"><i>Ps</i><span>Photoshop</span></div></div></div></div>
+<section class="band dark" id="games">
+ <div class="w">
+  <div class="head"><div><h2>Games I worked on</h2></div></div>
+  <div class="games" id="gamelist"></div>
+ </div>
+</section>
+
+<section class="band grid-bg" id="cases">
+ <div class="w">
+  <div class="head"><div><h2>Case studies</h2></div></div>
+  <div class="quests" id="questlist"></div>
+  <div class="shipped"><h3>More quests cleared</h3><div class="caps" id="side"></div></div>
+  <div class="sub" id="ab" hidden><h3>A/B tests</h3><p>Drag to compare control and winner. <span class="todo">screens and numbers</span></p></div>
+  <div class="ab" id="ablist" hidden></div>
+ </div>
+</section>
+
+<section class="band dark" id="ai">
+ <div class="w">
+  <div class="head"><div><h2>AI prototypes</h2></div></div>
+  <div class="ai-intro"><p>At G5 and Playkot I worked in R&amp;D teams that built and tested new product prototypes together with UA: from hybrid-casual to midcore, from concept to marketability test.</p><p>I’m also a passionate gamer and vibe-code ideas in my spare time. Below are a few AI prototypes I built solo, to prove out concepts and just for fun.</p></div>
+  <div class="tools"><span>Claude Code</span><span>ChatGPT Codex</span><span>Stable Diffusion</span><span>ComfyUI</span><span>Meshy AI</span><span>ElevenLabs</span></div>
+  <div class="protos" id="protolist"></div>
+ </div>
+</section>
+
+<section class="band" id="teaching">
+ <div class="w">
+  <div class="teach">
+   <div>
+    <div class="head" style="margin-bottom:22px"><div><h2>Game Design Lecturer</h2></div></div>
+    <p class="lead">Lecturer of a game design course in <a href="https://gamechange1.webnode.page/acpelia-cyprus/" target="_blank" rel="noopener" style="color:var(--acc)">GAMECHANGE ↗</a>, an international Erasmus+ programme. Taught core design craft: mechanics, player motivation, quests and narrative, paper prototyping and playtests. Taught in English to students from Poland, Cyprus and Romania.</p>
+    <div class="nums"><div><b>95%</b><span>student satisfaction score</span></div><div><b>3</b><span>countries (Cyprus, Poland, Romania)</span></div></div>
+    <img class="eu" src="img/erasmus.png" alt="Erasmus+">
+   </div>
+   <div class="ph">
+    <img src="img/teach-playtest.jpg" alt="Playtesting a paper prototype with students">
+    <img src="img/teach-lecture.jpg" alt="Dmitry lecturing on quests in role-playing games" loading="lazy">
+    <img src="img/teach-pitch.jpg" alt="Students pitching a game concept" loading="lazy">
+    <img src="img/teach-banner.jpg" alt="Dmitry at the Erasmus+ programme" loading="lazy" style="object-position:50% 15%">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band grid-bg" id="experience">
+ <div class="w xp">
+  <div>
+   <div class="head"><div><h2>Experience</h2></div></div>
+   <div class="lvls" id="lvls"></div>
+  </div>
+  <div class="facts" style="padding-top:clamp(0px,7vw,92px)">
+   <div class="fact"><h4>Education</h4><ul class="edu"><li>HSE, European Master’s in Management &amp; Economics (2012)</li><li>California Institute of the Arts (CalArts), Video Game Production (2018)</li><li>SPb Film University, film production and directing (2016)</li></ul></div>
+   <div class="fact"><h4>Languages</h4><p>English C1 · Russian C2 · Greek A2</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="how">
+ <div class="w">
+  <div class="head"><div><h2>How I work</h2></div></div>
+  <div class="path">
+   <div class="node"><i><span>1</span></i><div><b>Idea</b><small>Concepts and Visual Hooks</small></div></div>
+   <div class="node"><i><span>2</span></i><div><b>Data</b><small>Funnels, Cohorts, ARPU</small></div></div>
+   <div class="node"><i><span>3</span></i><div><b>Hypothesis</b><small>If X, Then Y Moves</small></div></div>
+   <div class="node"><i><span>4</span></i><div><b>Prototype</b><small>Cheapest Playable Test</small></div></div>
+   <div class="node"><i><span>5</span></i><div><b>A/B test</b><small>Validate on Players</small></div></div>
+   <div class="node"><i><span>6</span></i><div><b>Scale</b><small>Ship and Optimize</small></div></div>
+  </div>
+  <div class="head" style="margin-bottom:24px"><div><h2>Skills &amp; tools</h2></div></div>
+  <div class="skills">
+   <div class="sk"><h3><i>◆</i>Game Design</h3><ul><li>Game Systems &amp; Features</li><li>Balance</li><li>Monetization</li><li>UX &amp; Prototyping</li><li>GDD Writing</li><li>Unity &amp; Unreal Engine</li></ul></div>
+   <div class="sk"><h3><i>◆</i>LiveOps</h3><ul><li>LiveOps Strategy &amp; Calendar</li><li>Events &amp; Battle Passes</li><li>Offers &amp; Pricing</li><li>Player Segmentation</li><li>Retention &amp; Re-engagement</li><li>Competitor Analysis</li></ul></div>
+   <div class="sk"><h3><i>◆</i>Product</h3><ul><li>Product Vision &amp; Roadmap</li><li>Backlog Prioritization</li><li>Concept to Live Launch</li><li>KPIs &amp; Unit Economics</li><li>Hypotheses &amp; A/B Tests</li><li>Marketability &amp; UA Tests</li></ul></div>
+   <div class="sk"><h3><i>◆</i>Leadership</h3><ul><li>Teams from 5 to 60</li><li>Cross-functional Teams</li><li>Hiring &amp; Mentoring</li><li>Planning &amp; Resourcing</li><li>Stakeholder Management</li></ul></div>
+  </div>
+  <dl class="inv">
+   <dt>Analytics</dt><dd><span>SQL</span><span>Python</span><span>Excel</span><span>Tableau</span><span>AppMagic</span><span>Sensor Tower</span><span>Playliner</span><span>devtodev</span><span>Amplitude</span></dd>
+   <dt>Engines</dt><dd><span>Unity</span><span>Unreal Engine</span><span>Three.js</span></dd>
+   <dt>AI</dt><dd><span>Claude Code</span><span>ChatGPT Codex</span><span>Stable Diffusion</span><span>ComfyUI</span><span>Meshy AI</span><span>ElevenLabs</span></dd>
+   <dt>Production</dt><dd><span>Jira</span><span>Confluence</span><span>Asana</span><span>After Effects</span><span>Adobe Premiere</span><span>Adobe Photoshop</span></dd>
+  </dl>
+ </div>
+</section>
+
+<section class="band grid-bg" id="contact">
+ <div class="w"><div class="box">
+  <h2>Let’s talk!</h2>
+  <p>Always up for a good game design talk, and curious about bold new projects.</p>
+  <div class="btns">
+   <a class="btn" href="mailto:mypuk.tm@gmail.com">mypuk.tm@gmail.com</a>
+   <a class="btn g" href="https://www.linkedin.com/in/sergeev-dima/">LinkedIn</a>
+   <a class="btn g" href="https://t.me/Mypuks">Telegram</a>
+  </div>
+ </div></div>
+</section>
+<footer><span>© 2026 Dmitry Sergeev</span></footer>
+
+<script>
+{
+const GI={"Age of Magic":"aom","Spooky Suites":"spooky","Sherlock":"sherlock","Clockmaker":"clockmaker","Solitaire Cruise":"solitairecruise","Happy Home":"happyhome","Dragonereum":"dragonereum","Silent Witness":"silentwitness","Jewels of Rome":"jewels","Hex Files (TBA)":"hexfiles"};
+const games=[
+ ["Age of Magic","RPG Battler",[["g","Midcore"],["p","Mobile"],["p","PC"]],"#6d4bd8","https://play.google.com/store/apps/details?id=com.playkot.ageofmagic"],
+ ["Spooky Suites","Match-3",[["g","Casual"],["p","Mobile"]],"#a34be0","https://play.google.com/store/apps/details?id=com.g5.spooky.suites.match3.puzzle.android"],
+ ["Sherlock","Hidden Object",[["g","Casual"],["p","Mobile"]],"#4a6b8a","https://play.google.com/store/apps/details?id=com.g5e.sherlock.android"],
+ ["Jewels of Rome","Match-3",[["g","Casual"],["p","Mobile"]],"#c4892a","https://play.google.com/store/apps/details?id=com.g5e.romepg.android"],
+ ["Clockmaker","Match-3 Meta",[["g","Casual"],["p","Mobile"]],"#2f8a7a","https://play.google.com/store/apps/details?id=com.belkatechnologies.clockmaker"],
+ ["Solitaire Cruise","Social Solitaire",[["g","Casual"],["p","Mobile"]],"#2a73c4","https://play.google.com/store/apps/details?id=com.belkagames.solitaire"],
+ ["Happy Home","Match-3",[["g","Casual"],["p","Mobile"]],"#d8604b","https://play.google.com/store/apps/details?id=com.belkatechnologies.hh"],
+ ["Dragonereum","RPG Battler",[["g","Midcore"],["p","PC"]],"#8a3b3b","https://dragonereum.io/"],
+ ["Silent Witness","Detective Tabletop",[["x","Tabletop"],["m","Premium"]],"#3b4a5c","https://boardgamegeek.com/boardgame/377185/bezmolvnyj-svidetel-silent-witness"],
+ ["Hex Files (TBA)","Narrative RPG",[["g","Midcore"],["p","PC"],["m","Premium"]],"#5c3b5a",""]
+];
+const quests=[
+ {k:"Clockmaker · LiveOps & Meta",role:"Districts Feature Owner",tags:[["g","Casual"],["p","Mobile"],["m","F2P"]],title:"Keep mature players paying",pics:["clockmaker-map"],pos:"50% 50%",
+  problem:"Late-game players hit the end of the main saga and had nothing new to spend on.",move:"A LiveOps layer of time-limited districts built on existing core and meta, at minimal production cost.",
+  reward:[["+17%","ARPPU, top segments"],["+9%","retention"]],
+  data:"Free map zone around the main town gave room for new content. Production capacity was tight, so existing characters and mechanics had to be reused.",
+  hyp:"A parallel progression track with faster pacing and a time limit creates urgency and lifts purchase motivation.",
+  sol:["Modular district framework progression, reusable for every event","Monetization set-up to get max conversion from time-limited event","Delivery in a tight budget: new feature built on re-use and ready for recurring LiveOps","Daily tasks for better retention of payers"]},
+ {k:"Age of Magic · Game Systems & Core Monetization",role:"Factions Feature Owner",tags:[["g","Midcore"],["p","Mobile"],["p","PC"],["m","F2P"]],title:"Make new heroes worth buying",pics:["aom-duo"],pos:"50% 50%",
+  problem:"New-faction heroes undersold: hero power didn’t scale systematically from release to release.",move:"Cross-faction synergies at launch, then expansion of existing factions with Light and Dark heroes.",
+  reward:[["+14.5%","ARPPU"],["+8%","conversion to paid"],["+6%","retention"]],
+  data:"Players couldn’t build viable teams around a new-faction hero until more heroes of that faction were released, so every faction launch started with a revenue dip.",
+  hyp:"If a new hero synergizes with the existing roster from day one, its perceived value and purchase motivation go up.",
+  sol:["Faction 2.0: cross-faction synergies for Archonts and Crimson Order","Faction expansion: Light and Dark Healers for Druids","Hero release pipeline without the recurring ARPU dip on faction launches"]},
+ {k:"Spooky Suites · FTUE & Concept Testing",role:"Product Lead, pre-launch",tags:[["g","Casual"],["p","Mobile"],["m","F2P"]],title:"Fix the first session before launch",pics:["spooky-ui"],pos:"50% 50%",
+  problem:"Drop-offs at story cutscenes in the FTUE put the launch at risk.",move:"Cutscenes replaced with animated transitions inside the gameplay flow.",
+  reward:[["−23%","FTUE drop-offs"]],
+  data:"The funnel showed big drop-offs at cutscenes between levels: frequent breaks in the core flow.",
+  hyp:"Moving story into the gameplay flow would cut friction and raise FTUE completion.",
+  sol:["Video cutscenes replaced with animated location transitions","Story delivered inside gameplay","Critical onboarding bottleneck removed, launch risk significantly reduced"]},
+ {k:"Tile Sort · R&D & AI Prototyping",role:"Game Designer & Prototyper",title:"From market research to a launched product",pics:["tilesort"],pos:"50% 38%",
+  problem:"Find a commercially promising Casual Puzzle concept with minimal R&D cost and time to market.",move:"Semantic category sorting on a proven tile-puzzle base, validated with an AI-built playable in one hour.",
+  reward:[["1 h","from idea to playable"],["Live","prototype validated, game launched"]],stack:1,
+  data:"Benchmarks showed strong demand for tile sorting: Tile Explorer – Triple Match hit 4.69M downloads and $387K revenue in 30 days, with D1 50.6%, D7 19.6%, D30 9.6%. Classic identical-pair matching limits content variety.",
+  hyp:"Matching by semantic category instead of identical tiles differentiates the product in a proven segment, adds variety and makes content scalable, while keeping familiar controls.",
+  sol:["Layered tile layouts with category-based sorting","Dynamic category goals and buffer management for tactical depth","Categories instead of pairs: easy thematic and seasonal content","Image and word tiles in one gameplay framework","AI-assisted playable built in one hour and handed to the dev team"]}
+];
+const side=[["Endgame & Social Systems", "Clan Wars: designing intuitive user flows, visualizing complex mechanics and improving UI readability.", "Age of Magic"], ["Feature Design", "Adapting Dragon Nest co-op mechanics: market research, feature decomposition and implementation planning.", "Spooky Suites"], ["LiveOps Content Plan", "Developing LiveOps calendars, prioritizing content releases and planning production around product goals.", "Clockmaker, Sherlock"], ["FTUE Optimization", "Analyzing FTUE funnels, identifying player drop-off points, redesigning onboarding flows, level sequencing and the introduction of meta-game mechanics.", "Sherlock"]];
+const protos=[
+ ["carwash","XXX Car Wash","Mobile · Arcade · 2D / 3D","Comic-book car wash: the 2D original and a new 3D version with giant robot girls.",[["2D Version","https://nextquest.today/games/carwash"],["3D Version","https://nextquest.today/games/carwash3d/"]]],
+ ["mahjong","Tile Sort Mahjong","Mobile · Puzzle","Casual tile puzzle: sort themed tiles into pens without overflowing the reserve.",[["Play","https://nextquest.today/games/mahjong"]]],
+ ["busbusters","Bus Busters","Mobile · Puzzle","Color-sort puzzle: send buses round the loop before the parking overflows.",[["Play","https://nextquest.today/games/busbusters"]]],
+ ["totallyfine","I'm Totally Fine","PC · Narrative sim","3D life sim about surviving until payday: bills, leaks, mom and the perfect feed.",[["Play","https://nextquest.today/games/normal"]]],
+ ["tacosaur","Tacosaur","Mobile · 3D Hypercasual","Kaiju city smash: wreck blocks, earn wanted stars, fight the army, breathe taco fire.",[["Play","https://nextquest.today/games/takozavr"]]],
+ ["newsbusters","News Busters","Mobile · Arcade","Paperboy arcade: smash windows and gnomes with newspapers, outrun the angry dog.",[["Play","https://nextquest.today/games/newsbusters"]]]
+];
+const lvls=[
+ ["NOW","2025 – now","G5 Entertainment","Product Director","Sherlock, Spooky Suites, Jewels of Rome and new R&D products"],
+ ["LV 3","2023 – 2025","Playkot","Senior Game Designer","Age of Magic and new R&D products"],
+ ["LV 2","2018 – 2023","Belka Games","Lead Game Designer","Clockmaker, Solitaire Cruise, Happy Home"],
+ ["LV 1","2018 – 2024","Lavka Games","Game Producer","Detective adventures: Silent Witness (2022), Retro City (2024)"]
+];
+const $=id=>document.getElementById(id);
+const tg=a=>`<div class="perks">${a.map(t=>`<span class="t ${t[0]}">${t[1]}</span>`).join('')}</div>`;
+const ini=n=>n.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,2);
+
+$('gamelist').innerHTML=games.map(g=>{const el=g[4]?'a':'div';return `<${el} class="game" ${g[4]?`href="${g[4]}" target="_blank" rel="noopener"`:''}>${GI[g[0]]?`<img class="ico pic" src="img/g-${GI[g[0]]}.jpg" alt="" loading="lazy">`:`<span class="ico" style="background:linear-gradient(135deg,${g[3]},#0f1720)" aria-hidden="true">${ini(g[0])}</span>`}<h3>${g[0]}</h3><span class="k">${g[1]}</span>${tg(g[2])}</${el}>`}).join('');
+
+$('questlist').innerHTML=quests.map((q,i)=>`
+<article class="quest${q.wide?' wide':''}">
+ <div class="pic${q.fit?' fit':''}"${q.fit?` style="--bgi:url(img/${q.pics[0]}.jpg)"`:''}>${q.pics.map(p=>`<img src="img/${p}.jpg" alt="" loading="lazy" style="object-position:${q.pos||'50% 35%'}">`).join('')}</div>
+ <div class="tx">
+  <div class="qk"><i>Quest ${i+1}</i>${q.k}</div>
+  <h3>${q.title}</h3>
+  <div class="role">My role: ${q.role?`<b>${q.role}</b>`:`<span class="todo">role TBD</span>`}</div>
+  <div class="ps">
+   <div class="b pb"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Problem</h4>${q.problem}</div>
+   <div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+   <div class="b sb"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2.1V17h6v-.2c0-.9.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>Solution</h4>${q.move}</div>
+  </div>
+  <div class="reward${q.stack?' stack':''}"><small>Result</small>${q.reward.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}${q.todo?`<span class="todo">${q.todo}</span>`:''}</div>
+  <div class="full">
+   <div><h4>Opportunity &amp; constraints</h4><p>${q.data}</p></div>
+   <div><h4>Hypothesis</h4><p>${q.hyp}</p></div>
+   <div><h4>What I shipped</h4><ul>${q.sol.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  </div>
+ </div>
+</article>`).join('');
+
+$('side').innerHTML=side.map(x=>`<div class="cap"><b><i>◆</i>${x[0]}</b><p>${x[1]}</p><small>${x[2]}</small></div>`).join('');
+
+$('ablist').innerHTML=[1,2,3].map(n=>`
+<article class="abc">
+ <div class="cmp"><div class="v a">A</div><div class="v b">B</div><div class="bar"></div>
+  <input type="range" min="0" max="100" value="50" id="ab${n}" aria-label="Compare variants of test ${n}"></div>
+ <div class="cap"><h4>Test ${n} <span class="todo">name</span></h4><b>+__%</b></div>
+</article>`).join('');
+for(const r of document.querySelectorAll('.cmp input'))r.addEventListener('input',()=>r.parentElement.style.setProperty('--x',r.value+'%'));
+
+$('protolist').innerHTML=protos.map(p=>`<article class="proto"><a class="pimg" href="${p[4][0][1]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/proto-${p[0]}.jpg" alt="" loading="lazy"></a><div class="pbody"><span class="ptag">${p[2]}</span><h3>${p[1]}</h3><p>${p[3]}</p><div class="pbtns">${p[4].map(l=>`<a class="pbtn" href="${l[1]}" target="_blank" rel="noopener" aria-label="${l[0]} ${p[1]}">${l[0]}${l[0]==='Play'?' ▶':''}</a>`).join('')}</div></div></article>`).join('');
+
+$('lvls').innerHTML=lvls.map((l,i)=>`<div class="lv ${i===0?'now':''}"><span class="n">${l[0]}</span><div><h3>${l[2]}</h3><div class="r">${l[3]}</div><p>${l[4]}</p></div><span class="y">${l[1]}</span></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cards=document.querySelector('.ach');
+const run=()=>{for(const el of document.querySelectorAll('.cnt')){const v=+el.dataset.v,p=el.dataset.p,s=el.dataset.s;let t0=null;
+ const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1000);el.textContent=p+Math.round(v*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
+if(!reduce)setTimeout(run,300);
+
+const xp=$('xp');
+const onS=()=>{const d=document.documentElement;xp.style.width=Math.min(100,scrollY/Math.max(1,d.scrollHeight-innerHeight)*100)+'%'};
+addEventListener('scroll',onS,{passive:true});onS();
+const links=[...document.querySelectorAll('.top nav a:not(.cta)')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const l of links)l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)},{rootMargin:'-40% 0px -55% 0px'});
+for(const l of links){const t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)}
+}
+</script>
+<div class="lbx" id="lbx"><button aria-label="Close">×</button><img alt=""></div>
+<script>
+(()=>{const b=document.getElementById('lbx'),im=b.querySelector('img');
+document.querySelectorAll('.teach .ph img').forEach(i=>i.addEventListener('click',()=>{im.src=i.src;im.alt=i.alt;b.classList.add('on')}));
+b.addEventListener('click',()=>b.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')b.classList.remove('on')});})();
+</script>
+</body>
+</html>
