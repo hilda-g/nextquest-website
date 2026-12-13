@@ -6,8 +6,8 @@
 <title>АвтоМойка XXX+</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Lobster&family=Pangolin&family=Rubik:wght@400;600&family=Unbounded:wght@900&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-Dhfs2zcL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BbS0aj7m.css">
+  <script type="module" crossorigin src="./assets/index-CNND_sTZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CalmrOQq.css">
 </head>
 <body>
 <!-- phones: the game is played in landscape -->
@@ -66,8 +66,42 @@
 </div>
 <!-- title screen (from the 2D prototype) -->
 <div id="title" class="screen show">
-  <div class="tcard"><h1 class="neon">АвтоМойка<span>XXX+</span></h1><button class="big" id="start" data-i18n="title.start" disabled>Начать</button><div id="loadnote"><div class="lbar"><i id="loadbar"></i></div><div class="lrow"><span data-i18n="title.loading">Загрузка… первый запуск дольше</span><b id="loadpct">0%</b></div></div></div>
+  <div class="mmenu">
+    <h1 class="neon">АвтоМойка<span>XXX+</span></h1>
+    <nav class="mbtns">
+      <button class="mb" data-m="continue" data-i18n="menu.continue" hidden></button>
+      <div class="msub"></div>
+      <button class="mb" data-m="new" data-i18n="menu.new"></button>
+      <button class="mb" data-m="saves" data-i18n="menu.saves"></button>
+      <button class="mb" data-m="gallery" data-i18n="menu.gallery"></button>
+      <button class="mb" data-m="settings" data-i18n="menu.settings"></button>
+      <button class="mb" data-m="quit" data-i18n="menu.quit"></button>
+    </nav>
+    <div id="loadnote"><div class="lbar"><i id="loadbar"></i></div><div class="lrow"><span data-i18n="title.loading">Загрузка… первый запуск дольше</span><b id="loadpct">0%</b></div></div>
+  </div>
 </div>
+<!-- save slots (main menu) -->
+<div id="slots" class="screen"><div class="swrap slwrap"><h2 class="sltitle"></h2><div class="slist"></div><div class="sfoot"><span></span><button class="big small ghost sclose" data-i18n="btn.close"></button></div></div></div>
+<!-- gallery (main menu) -->
+<div id="gallery" class="screen"><div class="galwrap">
+  <div class="ghead"><h2 data-i18n="menu.gallery"></h2><div class="gtabs"><button data-tab="girls" data-i18n="gal.girls"></button><button data-tab="comics" data-i18n="gal.comics"></button></div><b class="gcount"></b><button class="big small ghost gclose2" data-i18n="btn.close"></button></div>
+  <div class="ggrid"></div>
+  <div class="gview"><img class="vimg" alt=""><div class="vcap"><b class="vtitle"></b><span class="vline"></span></div><button class="vprev" aria-label="←">‹</button><button class="vnext" aria-label="→">›</button><button class="vclose" aria-label="×">×</button></div>
+</div></div>
+<!-- pause (Esc) -->
+<div id="pause" class="screen"><div class="pwrap"><h2 data-i18n="pause.title"></h2>
+  <button class="mb" data-p="resume" data-i18n="pause.resume"></button>
+  <button class="mb" data-p="settings" data-i18n="menu.settings"></button>
+  <button class="mb" data-p="menu" data-i18n="pause.menu"></button>
+  <button class="mb" data-p="quit" data-i18n="menu.quit"></button>
+  <small data-i18n="pause.hint"></small>
+</div></div>
+<!-- yes / no -->
+<div id="confirm" class="screen"><div class="swrap cfwrap"><p class="ctext"></p><div class="row"><button class="big small cyes"></button><button class="big small ghost cno"></button></div></div></div>
+<!-- a load failed: retry the same action, or back to the main menu -->
+<div id="loadfail" class="screen"><div class="swrap cfwrap"><h2 data-i18n="loadfail.title"></h2><p class="ctext" data-i18n="loadfail.text"></p><div class="row"><button class="big small lfretry" data-i18n="loadfail.retry"></button><button class="big small ghost lfmenu" data-i18n="loadfail.menu"></button></div></div></div>
+<!-- the WebGL context was lost: the page reloads when it comes back (or on the button) -->
+<div id="gllost" class="screen"><div class="swrap cfwrap"><h2 data-i18n="gllost.title"></h2><p class="ctext" data-i18n="gllost.text"></p><div class="row"><button class="big small glreload" data-i18n="gllost.reload" hidden></button></div></div></div>
 <!-- comic pages -->
 <div id="comic" class="screen">
   <div class="cwrap"><canvas data-i18n-aria="comic.alt"></canvas><button class="big cont" data-i18n="btn.continue"></button></div>
