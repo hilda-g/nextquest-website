@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Тако-Завр v5 — прототип</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/cyrillic-900.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/latin-900.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/cyrillic-700.css">
 <style>
@@ -182,8 +182,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fd3e6;font-family:"N
 #splash .ld{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(70%,320px);text-align:center;color:#fff;font-weight:900;font-size:16px;-webkit-text-stroke:4px #2b1d3a;paint-order:stroke fill}
 #splash .bar{height:18px;margin-top:6px;background:#3b2a4d;border:3px solid #fff;border-radius:12px;box-shadow:0 3px 0 #2b1d3a;overflow:hidden}
 #splash .bar i{display:block;height:100%;width:0;background:linear-gradient(#fff07a,#ffb000);border-radius:10px}
-#introGo{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);width:auto!important;white-space:nowrap;min-width:220px;padding:14px 34px!important;font-size:22px!important;animation:wobf2 .7s infinite alternate}
-@keyframes wobf2{to{transform:translateX(-50%) scale(1.06)}}
+#introGo{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);width:auto!important;white-space:nowrap;min-width:220px;padding:14px 34px!important;font-size:22px!important;animation:wobfI .7s infinite alternate}
+@keyframes wobfI{to{transform:translateX(-50%) scale(1.06)}}
 .fadeout{opacity:0;pointer-events:none}
 
 #lvl{background:radial-gradient(circle at 35% 30%,#fff8 0 10%,transparent 11%),radial-gradient(circle,var(--c) 0 57%,#fff 58% 63%,transparent 64%),conic-gradient(#ffe24a calc(var(--p,0)*1%),#3b2a4d 0)!important;border:3px solid #fff}
@@ -196,6 +196,59 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fd3e6;font-family:"N
 
 #hatBtn{pointer-events:auto;margin:0 0 6px;padding:5px 12px 6px;border-radius:16px;border:3px solid #fff;background:linear-gradient(#5aa2ff,#2f6fe0);box-shadow:0 3px 0 var(--ink),0 5px 12px rgba(0,0,0,.3);color:#fff;font:900 14px 'Nunito',system-ui,sans-serif;-webkit-text-stroke:3px #1d4fa8;paint-order:stroke fill;cursor:pointer;touch-action:none;white-space:nowrap}
 #hatBtn:active{transform:translateY(3px) scale(.95)}
+
+/* ===== мобильная вёрстка (v5.1) ===== */
+/* карточки улучшений — всегда в один ряд */
+.cards{flex-wrap:nowrap!important;width:100%;max-width:560px;box-sizing:border-box;padding:0 calc(8px + var(--sr)) 0 calc(8px + var(--sl));gap:8px}
+.ucard{flex:1 1 0;width:auto;min-width:0;max-width:180px;box-sizing:border-box}
+@media (max-width:600px){.ucard{padding:10px 5px 10px;border-width:3px;border-radius:14px}.ucard .ic{font-size:30px}.ucard .nm{font-size:13px;overflow-wrap:anywhere;hyphens:auto}.ucard .ds{font-size:11px;min-height:0}.ucard .rl{font-size:9px;padding:2px 5px;letter-spacing:0}.ucard .lv{font-size:11px}#pick h2{font-size:21px;padding:0 10px}}
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+#lp{top:calc(10px + var(--st));left:calc(10px + var(--sl))}
+#rp{top:calc(10px + var(--st));right:calc(10px + var(--sr))}
+#rageBar{right:calc(10px + var(--sr))}
+/* лапы — прибиты в правый нижний угол, без качания */
+#claw{right:calc(12px + var(--sr));bottom:calc(12px + var(--sb))}
+#claw.ready,#claw.ready:active{animation:none}
+/* звук — в левый нижний угол */
+#mute{right:auto;left:calc(12px + var(--sl));bottom:calc(12px + var(--sb))}
+/* плашка огня и лишние счётчики убраны */
+#fire,#wm,#comboM,.mini{display:none!important}
+/* задание — снизу, между звуком и лапами */
+#contract{top:auto!important;bottom:calc(12px + var(--sb));left:calc(64px + var(--sl));right:calc(108px + var(--sr));transform:none;width:auto!important;max-width:360px;margin:0 auto;padding:6px 10px 8px 6px;border-radius:18px}
+#contract.bump{animation:bumpc2 .3s}@keyframes bumpc2{40%{transform:scale(1.06) rotate(-1.5deg)}}
+#conIco{font-size:24px;width:38px;height:38px;line-height:38px}
+#conTxt{font-size:14px!important;margin:1px 0 4px}
+#contract .cp{height:14px}#conNum{font-size:10px;line-height:14px}
+/* подсказки обучения не залезают под кнопки и задание */
+#tut{bottom:calc(16px + var(--sb))}
+#contract[style*="block"]~#tut{bottom:calc(96px + var(--sb))}
+@media (max-width:600px){
+  #tut{bottom:calc(108px + var(--sb))!important;width:calc(100vw - 20px)}
+  #okb{bottom:200px}
+  #money{font-size:21px;-webkit-text-stroke:5px var(--ink)}
+  #stars{font-size:19px;letter-spacing:0}
+  #stars span{-webkit-text-stroke:4px var(--ink)}
+  #hatBtn{font-size:12px;padding:4px 9px 5px;margin-bottom:4px}
+  #lp{width:min(52vw,230px)}
+  #lvl{width:52px;height:52px}#lvN{font-size:24px}
+  .hpw{height:20px}
+  .taco{width:28px;height:28px;font-size:15px}
+  #comboN{font-size:34px;-webkit-text-stroke:6px var(--ink)}
+  #combo{top:18%}
+  #lvlup b{font-size:28px;-webkit-text-stroke:6px var(--ink)}#lvlup span{font-size:15px}
+  #claw{width:76px;height:76px}#claw span{font-size:30px}
+  #rageBar .rt{height:min(26vh,220px);width:32px}#rageBar .ri{font-size:26px}
+}
+@media (max-height:500px){
+  #money{font-size:22px;-webkit-text-stroke:5px var(--ink)}
+  #stars{font-size:20px;letter-spacing:0}
+  #rageBar{top:auto;bottom:calc(98px + var(--sb));transform:none}#rageBar .rt{height:min(26vh,160px);width:32px}#rageBar .ri{font-size:24px}
+  #comboN{font-size:34px}#lvlup{top:22%}#lvlup b{font-size:30px}
+  #claw{width:72px;height:72px}#claw span{font-size:28px}
+  .card{max-height:calc(100vh - 20px);overflow:auto;padding:14px 18px}
+  .card h1{font-size:26px}.card p{font-size:13px;margin:4px 0}.btn{padding:10px;margin-top:8px}
+  .cards{flex-wrap:nowrap}.ucard{padding:10px 8px}.ucard .ic{font-size:30px}
+}
 </style>
 </head>
 <body>
@@ -1188,7 +1241,7 @@ function gain(units,val,x,z,h,heat,src){
 function xpNeed(){ return S.lvl<5?CFG.xp.th[S.lvl-1]:null; }
 function addXP(v){
   S.xp+=v;
-  while(S.lvl<5&&S.xp>=CFG.xp.th[S.lvl-1]){ S.lvl++; const lv=S.lvl; if(UPG.some(u=>L(u.id)<3)){ S.picks++; S.pickTitle='СИЛА '+lv+'! '+TCOL[lv-1]; } setTimeout(()=>powerUp(lv),900); }
+  while(S.lvl<5&&S.xp>=CFG.xp.th[S.lvl-1]){ S.lvl++; const lv=S.lvl; if(UPG.some(u=>L(u.id)<3)){ S.picks++; S.pickTitle='СИЛА '+lv+'! '+TCOL[lv-1]; } if(S.picks>0) S.pendPU=lv; else setTimeout(()=>powerUp(lv),300); }
   if(S.lvl>=5){ S.extra+=v; while(S.extra>=CFG.xp.post){ S.extra-=CFG.xp.post; if(UPG.some(u=>L(u.id)<3)){ S.picks++; S.pickTitle='ЕЩЁ УЛУЧШЕНИЕ!'; } } }
 }
 function levelCheck(){
@@ -1239,10 +1292,10 @@ function openPick(){
     b.querySelector('.nm').textContent=u.name; b.querySelector('.ds').textContent=u.d[lv]; b.querySelector('.rl').textContent=u.role;
     b.onclick=()=>{ if(performance.now()<pickLock) return; applyUp(u.id); closePick(); };
     box.appendChild(b); }
-  pickLock=performance.now()+400; setTimeout(()=>box.querySelectorAll('.ucard').forEach(b=>b.classList.remove('lock')),400);
+  pickLock=performance.now()+250; setTimeout(()=>box.querySelectorAll('.ucard').forEach(b=>b.classList.remove('lock')),250);
   $('pick').classList.remove('hidden'); pop(1.2,0.1,'triangle',0.15);
 }
-function closePick(){ $('pick').classList.add('hidden'); state='play'; last=performance.now(); S.pickCd=S.time+6; }  // следующее улучшение не раньше чем через 6 с
+function closePick(){ $('pick').classList.add('hidden'); state='play'; last=performance.now(); S.pickCd=S.time+6; if(S.pendPU){ const lv=S.pendPU; S.pendPU=0; setTimeout(()=>powerUp(lv),250); } }  // следующее улучшение не раньше чем через 6 с
 function applyUp(id){
   P.up[id]=L(id)+1; S.picks=Math.max(0,S.picks-1);
   const u=UPMAP[id]; float(P.x,9*CFG.model*P.R,P.z,u.ico+' '+u.name+' '+'I'.repeat(P.up[id]),'#fff3a0',20);
@@ -1317,8 +1370,8 @@ function updateWanted(real){
   if(s>0&&S.quiet>W.dropDelay){ S.W=s>1?TH[s-2]:0; S.quiet=W.coolDelay; float(P.x,8*CFG.model*P.R,P.z,'розыск −★','#cfe8ff',18); tutHint('drop'); }
   const ns=starsOf(S.W);
   if(ns>S.stars){ thump(0.3); pop(1.8,0.1,'triangle',0.2); const el=$('stars'); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
-    float(P.x,9*CFG.model*P.R,P.z,'★'.repeat(ns)+' РОЗЫСК!','#ffd400',22); }
-  if(ns>S.maxStars){ banner('★'.repeat(ns)+' РОЗЫСК!',['','Полиция выехала','Полиции больше','Спецназ и вертолёты','Армия: танки','Вся армия и мех-босс'][ns]+' · $×'+(1+0.5*ns));
+    }
+  if(ns>S.maxStars){ 
     if(ns===1) coach('stars','#topc','⭐','Розыск!','Шум привлекает полицию. Больше звёзд — злее враги, но и денег больше: ★★ = $×2. Затаись — звёзды остынут.'); }
   S.stars=ns; S.maxStars=Math.max(S.maxStars,ns); if(S.maxStars>=5&&S.t5==null) S.t5=S.time;
 }
@@ -1938,7 +1991,7 @@ function sim(real,genMs=CFG.genMs){
     if(S.stars>=CFG.taco.truckStar){ S.truckT-=real; if(S.truckT<=0&&!targets.some(t=>t.alive&&t.kind==='truckT')){ spawnTraffic(false,true); S.truckT=1e9; tutHint('truck'); } }
     for(let s=1;s<=5;s++) if(S.stars>=s&&S.log['s'+s]===undefined) S.log['s'+s]=+S.time.toFixed(1);
     updateChunks(genMs);
-    if(S.picks>0&&S.slowT<=0&&S.time>=(S.pickCd||0)) openPick();
+    if(S.picks>0&&S.time>=(S.pickCd||0)) openPick();
     coachTick();
   }
   if(state==='dying'){
@@ -2004,21 +2057,21 @@ function hud(){
   if($('stars').dataset.h!==sh){ $('stars').innerHTML=sh; $('stars').dataset.h=sh; }
   if(S.stars>hudMem.stars) bumpEl('topc','hit'); hudMem.stars=S.stars;
   { const n=xpNeed(), lo=S.lvl>1?CFG.xp.th[S.lvl-2]:0, fr=n?(S.xp-lo)/(n-lo):S.extra/CFG.xp.post; $('lvl').style.setProperty('--p',Math.max(0,Math.min(100,fr*100)).toFixed(1)); }
-  { const wm=1+0.5*S.stars; $('wm').textContent=S.stars?'$ ×'+wm:''; }
+  { const wm=1+0.5*S.stars;  }
   const lv=powerLvl(); $('lvN').textContent=lv; $('lvl').style.setProperty('--c',TCSS[lv-1]);
   if(lv>hudMem.lv&&hudMem.lv) bumpEl('lvl','hit'); hudMem.lv=lv;
   { let ph=''; for(let k=0;k<5;k++) ph+=`<i class="${k<lv?'ok':k===lv?'chip':'lock'}" style="--c:${TCSS[k]}">${k<lv?'✓':k===lv?'⛏':'🔒'}</i>`; if($('power').dataset.h!==ph){ $('power').innerHTML=ph; $('power').dataset.h=ph; } }
   const need3=tacoNeed();
   for(let i=0;i<3;i++){ $('t'+i).classList.toggle('on',i<P.charges||P.fireT>0); $('t'+i).classList.toggle('hid',i>=need3); }
-  $('time').textContent='⏱ '+fmtT(S.time); $('kills').textContent=S.kills?'💀 '+S.kills:'';
+  $('time').textContent='⏱ '+fmtT(S.time); 
   $('money').textContent=fmtM(S.money); if(S.money>hudMem.money*1.02&&S.time-hudMem.mT>0.35){ hudMem.mT=S.time; bumpEl('money'); } hudMem.money=S.money;
   const hot=S.time-S.lastKill<CFG.combo.win&&S.combo>=CFG.combo.show;
-  $('combo').style.opacity=hot?1:0; if(hot){ const t='x'+S.combo; if($('comboN').textContent!==t){ $('comboN').textContent=t; bumpEl('comboN'); } $('comboM').textContent='$ ×'+Math.min(3,1+S.combo/10).toFixed(1); $('combo').classList.toggle('hot',S.combo>=20); }
+  $('combo').style.opacity=hot?1:0; if(hot){ const t='x'+S.combo; if($('comboN').textContent!==t){ $('comboN').textContent=t; bumpEl('comboN'); }  $('combo').classList.toggle('hot',S.combo>=20); }
   { const rv=S.rageT>0?S.rageT/CFG.rage.time*100:S.rage; $('rage').style.height=rv+'%'; $('rageBar').classList.toggle('on',S.rageT>0); $('rageBar').classList.toggle('ready',S.rageT<=0&&rv>=80); $('rageBar').style.display=S.lvl>=2?'flex':'none'; $('rageN').textContent=S.rageT>0?S.rageT.toFixed(1):Math.floor(rv)+'%'; }
-  const c=S.con; $('contract').style.display=c&&state==='play'?'block':'none';
+  const c=S.con; $('contract').style.display=c&&(state==='play'||state==='coach')?'block':'none';
   if(c){ $('conIco').textContent=c.ico; $('conTxt').textContent=c.txt; $('conProg').style.width=Math.min(100,c.have/c.need*100)+'%'; $('conNum').textContent=c.have+' / '+c.need; $('conTime').textContent='⏱ '+Math.ceil(c.left); $('conTime').classList.toggle('hurry',c.left<10); }
   updateHitArcs(1/60);
-  $('fire').style.opacity=P.fireT>0?1:0; if(P.fireT>0)$('fire').textContent='🔥 ОГОНЬ '+P.fireT.toFixed(1);
+  
   P.hurt=Math.max(0,P.hurt-0.03);
   $('vign').style.boxShadow=`inset 0 0 120px ${20+P.hurt*140}px rgba(255,0,0,${P.hurt*1.4+(P.hp<CFG.hp*0.3?0.25:0)})`;
   const food=nearest(t=>t.kind==='taco'||t.kind==='truckT');
