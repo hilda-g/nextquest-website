@@ -219,11 +219,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fd3e6;font-family:"N
 #conIco{font-size:24px;width:38px;height:38px;line-height:38px}
 #conTxt{font-size:14px!important;margin:1px 0 4px}
 #contract .cp{height:14px}#conNum{font-size:10px;line-height:14px}
+/* задание: одна строка текста + таймер, под ними полоска */
+#contract .cb{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+#contract .ch{order:2;flex:none;font-size:13px;letter-spacing:0}#contract .ch span:first-child{display:none}
+#conTxt{order:1;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 4px!important}
+#contract .cp{order:3;flex-basis:100%}
+/* обучение — компактная плашка без точек шагов */
+#tut{width:auto!important;max-width:calc(100vw - 20px);padding:6px 18px 6px 6px!important;border-radius:30px}
+#tutD{display:none}#tutI{width:42px!important;height:42px!important;font-size:24px!important}#tutT{font-size:18px!important;white-space:nowrap}#tutS:empty{display:none}
+@media (max-width:600px){#hand{bottom:42%}
+  #contract{left:calc(58px + var(--sl));right:calc(94px + var(--sr));padding:6px 10px 7px}#conIco{display:none}#conTxt{font-size:13px!important}}
+@media (max-width:380px){#contract{left:calc(56px + var(--sl));right:calc(90px + var(--sr));padding:6px 8px 7px}#conTxt{font-size:12px!important}#contract .ch{font-size:11px}#contract .cb{column-gap:5px}}
 /* подсказки обучения не залезают под кнопки и задание */
 #tut{bottom:calc(16px + var(--sb))}
-#contract[style*="block"]~#tut{bottom:calc(96px + var(--sb))}
 @media (max-width:600px){
-  #tut{bottom:calc(108px + var(--sb))!important;width:calc(100vw - 20px)}
+  #tut{width:calc(100vw - 20px);padding:8px 12px 8px 8px}#tutI{width:46px;height:46px;font-size:26px}#tutT{font-size:16px}#tutS{font-size:12px}
   #okb{bottom:200px}
   #money{font-size:21px;-webkit-text-stroke:5px var(--ink)}
   #stars{font-size:19px;letter-spacing:0}
@@ -1147,12 +1157,7 @@ function hitStop(ms){ if(BOT) return; if(S.time-S.lastStop>0.12||ms>=80){ S.stop
 
 // ===================== ОБУЧЕНИЕ =====================
 const TUT=[
-  {id:'move',  ico:'👆', text:'Веди пальцем — Годзилла идёт', sub:'или WASD / стрелки', hand:true, done:()=>S.walked>4},
-  {id:'mow',   ico:'🏚️', text:'Пройди сквозь дома!', sub:'всё, что по силам, рушится от касания', ptr:'peer', prog:()=>[S.blds,6], done:()=>S.blds>=6},
-  {id:'power', ico:'💪', text:'Круши ещё — стань сильнее!', sub:'кольцо вокруг значка СИЛА заполняется', ptr:'peer', prog:()=>[Math.min(S.xp,CFG.xp.th[0]),CFG.xp.th[0]], done:()=>S.lvl>=2,
-     after:()=>coach('level','#lvl','💪','Сила растёт!','Каждая новая сила — улучшение на выбор и здания крепче: 🟢→🟡→🟠→🔴→🟣. Цвет крыши = какая сила нужна.')},
-  {id:'taco',  ico:'🌮', text:'Съешь тако!', sub:'жёлтая стрелка покажет кафе', ptr:'food', prog:()=>[S.ate,1], done:()=>S.ate>=1,
-     after:()=>coach('fire','#charges','🔥','Огненное дыхание','3 тако = огонь! Сжигает всё впереди, даже здания крепче тебя.')},
+  {id:'move',  ico:'👆', text:'Веди пальцем', sub:'', hand:true, done:()=>S.walked>4},
 ];
 let tut=null;
 function tutStart(){ tut=store.get('takozavr4_tut',false)||BOT?null:{i:0,t:0}; if(tut) tutEnter(); else hideTut(); }
@@ -1171,7 +1176,7 @@ function tutUpdate(dt){
     if(s.prog) setTutProg(s.prog());
     if((s.done&&s.done())||(s.time&&tut.t>s.time)){
       if(s.after) s.after(); okBurst();
-      tut.i++; if(tut.i>=TUT.length){tut=null;store.set('takozavr4_tut',true);hideTut();showHint('Расти в силе и выживай!',3.5,'топот раз в секунду давит врагов рядом','🏆');S.spawnT=0.5;} else tutEnter();
+      tut.i++; if(tut.i>=TUT.length){tut=null;store.set('takozavr4_tut',true);hideTut();S.spawnT=0.5;} else tutEnter();
     }
   }
   if(hintT>0){hintT-=dt;if(hintT<=0&&!tut)$('tut').classList.remove('on');}
@@ -1179,7 +1184,7 @@ function tutUpdate(dt){
 function okBurst(){ const el=$('okb'); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); pop(1.6,0.12,'triangle',0.12); setTimeout(()=>pop(2.1,0.1,'triangle',0.1),90); }
 // коуч: пауза + подсветка элемента интерфейса + «Понятно!»
 let coachQ=[], coachSeen=store.get('takozavr_coach',{}), coachCur=null;
-function coach(id,sel,ico,title,text){ if(BOT||coachSeen[id]||coachQ.some(c=>c.id===id)||(coachCur&&coachCur.id===id)) return; coachQ.push({id,sel,ico,title,text}); }
+function coach(id,sel,ico,title,text){ return; if(BOT||coachSeen[id]||coachQ.some(c=>c.id===id)||(coachCur&&coachCur.id===id)) return; coachQ.push({id,sel,ico,title,text}); }
 function coachTick(){
   if(coachCur||!coachQ.length||state!=='play'||S.picks>0) return;
   const c=coachQ[0], el=document.querySelector(c.sel); if(!el||el.offsetParent===null&&getComputedStyle(el).position!=='fixed'){ if(c.sel==='#contract'&&!S.con){coachQ.shift();} return; }
@@ -1201,6 +1206,7 @@ const wantedOn=()=>true;
 let hintT=0, hintsSeen=store.get('takozavr4_hints',{});
 function showHint(text,sec,sub,ico='💡'){ if(tut) return; showTut(text,sub,ico); hintT=sec; }
 function tutHint(id){
+  return;
   if(hintsSeen[id]||tut) return;
   const H={dog:['Собака! Лает — значит сейчас прыгнет','отскочи в сторону; когда подрастёшь — сам её погоняешь'],
            car:['Осторожно, машины!','перебегай дорогу между ними — до размера машины они опасны'],
@@ -1263,6 +1269,11 @@ function classUp(){
   if(P.cls===1) tutHint('prey');
   if(UPG.some(u=>L(u.id)<3)){ S.picks++; S.pickTitle='ТЫ ТЕПЕРЬ '+c.name.toUpperCase()+'!'; }
   banner(c.ico+' ТЫ ТЕПЕРЬ: '+c.name.toUpperCase()+'!','рост '+meters(P.R)+' · здоровье +'+CFG.classHeal+'%');
+}
+function tutLift(){ // подсказка всегда над заданием и кнопками внизу
+  let top=innerHeight;
+  for(const id of ['contract','claw','mute']){ const el=$(id); if(!el||getComputedStyle(el).display==='none') continue; const r=el.getBoundingClientRect(); if(r.height&&(id==='contract'||innerWidth<=600)) top=Math.min(top,r.top); }
+  $('tut').style.bottom=(top<innerHeight?innerHeight-top+10:16)+'px';
 }
 function banner(big,small){const el=$('lvlup'); el.querySelector('b').textContent=big; el.querySelector('span').textContent=small;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');}
@@ -1779,11 +1790,11 @@ const tierTxt=(T,n)=>n===1?`${TNAME[T-1][0]} здание ${TCOL[T-1]}`:`${n} ${
 function newContract(){
   const lv=powerLvl(), st=S.lvl-1, opts=[];
   const T=Math.min(5,lv), n=T>=4?1:T>=3?2:3;
-  opts.push({id:'tier',T,need:n,ico:TCOL[T-1],txt:'Снеси '+tierTxt(T,n)});
-  if(lv<5) opts.push({id:'tier',T:lv+1,need:1,ico:TCOL[lv],txt:`Свали ${TNAME[lv][0]} здание ${TCOL[lv]} — упрись, ударь лапой или огнём`});
-  const nb=30+8*st; opts.push({id:'blds',need:nb,time:40,ico:'💥',txt:`Разнеси ${nb} домов!`});
+  opts.push({id:'tier',T,need:n,ico:TCOL[T-1],txt:n===1?'Снеси '+TCOL[T-1]:'Снеси '+n+' '+TCOL[T-1]});
+  if(lv<5) opts.push({id:'tier',T:lv+1,need:1,ico:TCOL[lv],txt:`Свали ${TNAME[lv][0]} здание ${TCOL[lv]}`});
+  const nb=30+8*st; opts.push({id:'blds',need:nb,time:40,ico:'💥',txt:`Разнеси ${nb} домов`});
   if(lv>=3) opts.push({id:'domino',need:Math.min(8,3+st),ico:'🎳',txt:`Урони небоскрёб на ${Math.min(8,3+st)} врагов`});
-  const nk=2+Math.floor(st/2); opts.push({id:'hunt',need:nk,ico:'🚓',txt:`Раздави ${nk} машины или танка`});
+  const nk=2+Math.floor(st/2); opts.push({id:'hunt',need:nk,ico:'🚓',txt:`Раздави ${nk} машины`});
   opts.push({id:'fire',need:12,ico:'🔥',txt:'Подожги 12 домов'});
   const pool=opts.filter(o=>o.id!==S.lastCon), c=pick(pool.length?pool:opts);
   c.have=0; c.left=c.time||CFG.contract.time; c.max=c.left; S.con=c; setTimeout(()=>coach('contract','#contract','📜','Задание!','Успей до конца таймера — получишь ❤️ лечение, деньги и улучшение на выбор.'),600); S.lastCon=c.id; S.conN=(S.conN||0)+1; pop(1.2,0.1,'square',0.08);
@@ -2068,7 +2079,7 @@ function hud(){
   const hot=S.time-S.lastKill<CFG.combo.win&&S.combo>=CFG.combo.show;
   $('combo').style.opacity=hot?1:0; if(hot){ const t='x'+S.combo; if($('comboN').textContent!==t){ $('comboN').textContent=t; bumpEl('comboN'); }  $('combo').classList.toggle('hot',S.combo>=20); }
   { const rv=S.rageT>0?S.rageT/CFG.rage.time*100:S.rage; $('rage').style.height=rv+'%'; $('rageBar').classList.toggle('on',S.rageT>0); $('rageBar').classList.toggle('ready',S.rageT<=0&&rv>=80); $('rageBar').style.display=S.lvl>=2?'flex':'none'; $('rageN').textContent=S.rageT>0?S.rageT.toFixed(1):Math.floor(rv)+'%'; }
-  const c=S.con; $('contract').style.display=c&&(state==='play'||state==='coach')?'block':'none';
+  const c=S.con; $('contract').style.display=c&&(state==='play'||state==='coach')?'block':'none'; tutLift();
   if(c){ $('conIco').textContent=c.ico; $('conTxt').textContent=c.txt; $('conProg').style.width=Math.min(100,c.have/c.need*100)+'%'; $('conNum').textContent=c.have+' / '+c.need; $('conTime').textContent='⏱ '+Math.ceil(c.left); $('conTime').classList.toggle('hurry',c.left<10); }
   updateHitArcs(1/60);
   
