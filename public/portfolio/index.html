@@ -370,6 +370,16 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
  .s1 .hot{margin-top:34px}
  .reward,.reward.stack{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 }
+
+/* published prototypes */
+.pubp{margin-top:36px}
+.pubp h3{font-size:20px;margin-bottom:14px}
+.pprow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:760px}
+.pp{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;line-height:1.25}
+.pp img{width:100%;max-width:110px;aspect-ratio:1/1;border-radius:22%;transition:transform .15s}
+.pp:hover img{transform:translateY(-3px)}
+.pp:hover{color:var(--ink)}
+@media (max-width:620px){.pprow{gap:8px}.pp{font-size:11px;gap:6px}}
 </style>
 </head>
 <body>
@@ -419,6 +429,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
  <div class="w">
   <div class="head"><div><h2>Games I worked on</h2></div></div>
   <div class="games" id="gamelist"></div>
+  <div class="pubp"><h3>Published Prototypes</h3><div class="pprow"><a class="pp" href="https://play.google.com/store/apps/details?id=com.archipelago.matchfinder.android" target="_blank" rel="noopener"><img src="img/pp-wordsort.jpg" alt=""><span>WordSort Puzzle</span></a><a class="pp" href="https://play.google.com/store/apps/details?id=com.archipelago.mergeassociations.android" target="_blank" rel="noopener"><img src="img/pp-mergecards.jpg" alt=""><span>Merge Cards: Association</span></a><a class="pp" href="https://play.google.com/store/apps/details?id=com.archipelago.brickblast.android" target="_blank" rel="noopener"><img src="img/pp-kittycannon.jpg" alt=""><span>Kitty Cannon</span></a><a class="pp" href="https://play.google.com/store/apps/details?id=com.archipelago.picstack.android" target="_blank" rel="noopener"><img src="img/pp-picturescapes.jpg" alt=""><span>PictureScapes</span></a><a class="pp" href="https://play.google.com/store/apps/details?id=com.archipelago.cubetap.android" target="_blank" rel="noopener"><img src="img/pp-cubetapout.jpg" alt=""><span>Cube: Tap Out</span></a></div></div>
  </div>
 </section>
 
@@ -556,11 +567,9 @@ const quests=[
 ];
 const side=[["Endgame & Social Systems", "Clan Wars: designing intuitive user flows, visualizing complex mechanics and improving UI readability.", "Age of Magic"], ["Feature Design", "Adapting Dragon Nest co-op mechanics: market research, feature decomposition and implementation planning.", "Spooky Suites"], ["LiveOps Content Plan", "Developing LiveOps calendars, prioritizing content releases and planning production around product goals.", "Clockmaker, Sherlock"], ["FTUE Optimization", "Analyzing FTUE funnels, identifying player drop-off points, redesigning onboarding flows, level sequencing and the introduction of meta-game mechanics.", "Sherlock"]];
 const protos=[
- ["prizone","PriZone","Mobile · 3D Casual · Base Builder","Zombie prison survival: ram zombies with a truck, smash junk, rebuild the base and rescue survivors. With designer comments.",[["Play","https://nextquest.today/games/prizone.html"]]],
- ["spysupport","Spy Support","Mobile · Idle RPG","A mix of RPG and idle clicker: a spy agency simulator where you train agents, send them on missions and tap to gather intel.",[["Watch Trailer","https://nextquest.today/portfolio/video/spy-support-trailer.mp4"]]],
  ["newsbusters","News Busters","Mobile · Arcade","Paperboy arcade: smash windows and gnomes with newspapers, outrun the angry dog.",[["Play","https://nextquest.today/games/newsbusters"]]],
- ["mahjong","Tile Sort Mahjong","Mobile · Puzzle","Casual tile puzzle: sort themed tiles into pens without overflowing the reserve.",[["Play","https://nextquest.today/games/mahjong"]]],
  ["carwash","XXX Car Wash","Mobile · Arcade · 2D / 3D","Comic-book car wash: the 2D original and a new 3D version with giant robot girls.",[["2D Version","https://nextquest.today/games/carwash"],["3D Version","https://nextquest.today/games/carwash3d/"]]],
+ ["mahjong","Tile Sort Mahjong","Mobile · Puzzle","Casual tile puzzle: sort themed tiles into pens without overflowing the reserve.",[["Play","https://nextquest.today/games/mahjong"]]],
  ["busbusters","Bus Busters","Mobile · Puzzle","Color-sort puzzle: send buses round the loop before the parking overflows.",[["Play","https://nextquest.today/games/busbusters"]]],
  ["totallyfine","I'm Totally Fine","PC · Narrative sim","3D life sim about surviving until payday: bills, leaks, mom and the perfect feed.",[["Play","https://nextquest.today/games/normal"]]],
  ["tacosaur","Tacosaur","Mobile · 3D Hypercasual","Kaiju city smash: wreck blocks, earn wanted stars, fight the army, breathe taco fire.",[["Play","https://nextquest.today/games/takozavr"]]],
